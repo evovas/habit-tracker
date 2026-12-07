@@ -2,7 +2,7 @@
   "name": "habit-tracker",
   "license": "0BSD",
   "private": true,
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "pnpm --parallel --filter \"./apps/*\" dev",
     "dev:api": "pnpm --filter ./apps/api dev",

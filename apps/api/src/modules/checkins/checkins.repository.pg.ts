@@ -1,19 +1,13 @@
-import { and, asc, DrizzleQueryError, eq, gte, lte } from 'drizzle-orm';
-import { DatabaseError } from 'pg';
+import { and, asc, eq, gte, lte } from 'drizzle-orm';
 
 import type { Db } from '../../db/client.ts';
+import { isUniqueViolation } from '../../db/errors.ts';
 import { ConflictError } from '../../shared/errors.ts';
 import type { DateRangeOptional, DateRangeStrict, IsoDate } from '../../shared/types.ts';
 import type { Habit } from '../habits/habits.types.ts';
 import { CheckinsErrorCode } from './checkins.errors.ts';
 import type { CheckinsRepository } from './checkins.repository.ts';
 import { checkinsTable } from './checkins.table.ts';
-
-const UNIQUE_VIOLATION = '23505';
-const isUniqueViolation = (err: unknown): boolean =>
-  err instanceof DrizzleQueryError
-  && err.cause instanceof DatabaseError
-  && err.cause.code === UNIQUE_VIOLATION;
 
 export class PostgresCheckinsRepository implements CheckinsRepository {
   constructor(private readonly db: Db) {}

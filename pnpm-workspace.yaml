@@ -9,3 +9,4 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@types/node@24.19.2'
+  - '@fastify/type-provider-typebox@6.3.1'

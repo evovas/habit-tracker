@@ -13,10 +13,20 @@ const swagger: FastifyPluginAsync = async (fastify) => {
         version: '1.0.0',
       },
       tags: [
+        { name: 'auth', description: 'Авторизация' },
         { name: 'habits', description: 'Привычки' },
         { name: 'checkins', description: 'Отметки выполнения и статистика' },
         { name: 'system', description: 'Служебные эндпоинты' },
       ],
+      components: {
+        securitySchemes: {
+          cookieAuth: {
+            type: 'apiKey',
+            in: 'cookie',
+            name: 'sid',
+          },
+        },
+      },
     },
   });
 

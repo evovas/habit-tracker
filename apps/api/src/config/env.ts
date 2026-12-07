@@ -11,6 +11,8 @@ const schema = Type.Object({
   PORT: Type.Integer({ minimum: 0, maximum: 65535, default: 3000 }),
   CORS_ORIGIN: Type.String({ default: 'http://localhost:5173' }),
   DATABASE_URL: Type.String(),
+  SESSION_TTL_DAYS: Type.Integer({ minimum: 1, default: 7 }),
+  COOKIE_SECURE: Type.Boolean({ default: false }),
 });
 
 type ConfigEnv = Static<typeof schema>;

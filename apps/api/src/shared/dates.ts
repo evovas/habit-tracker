@@ -18,4 +18,7 @@ export const getISOStartOfWeek = (date: IsoDate): IsoDate =>
 export const offsetDate = (date: IsoDate, n: number): IsoDate =>
   formatToISODate(dayjs.utc(date).add(n, 'day'));
 
+export const daysToSeconds = (days: number): number => days * 24 * 60 * 60;
+export const daysToMs = (days: number): number => daysToSeconds(days) * 1000;
+
 export { dayjs };
