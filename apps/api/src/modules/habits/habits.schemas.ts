@@ -1,9 +1,12 @@
 import { Type } from 'typebox';
 
+import { UserSchema } from '../users/users.schemas.ts';
+
 export const HabitId = Type.String({ format: 'uuid' });
 
 export const HabitSchema = Type.Object({
   id: HabitId,
+  userId: UserSchema.properties.id,
   name: Type.String({ minLength: 1, maxLength: 120 }),
   activeDays: Type.Array(
     Type.Integer({ minimum: 1, maximum: 7 }),
@@ -17,7 +20,7 @@ export const HabitSchema = Type.Object({
   createdAt: Type.String({ format: 'date-time' }),
 });
 
-export const HabitResponseSchema = Type.Omit(HabitSchema, ['createdAt']);
+export const HabitResponseSchema = Type.Omit(HabitSchema, ['createdAt', 'userId']);
 
 export const CreateHabitBodySchema = Type.Pick(
   HabitSchema,

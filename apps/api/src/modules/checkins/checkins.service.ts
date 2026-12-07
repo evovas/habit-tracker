@@ -4,6 +4,7 @@ import type { DateRange, IsoDate } from '../../shared/types.ts';
 import { HabitsErrorCode } from '../habits/habits.errors.ts';
 import type { HabitsRepository } from '../habits/habits.repository.ts';
 import type { Habit } from '../habits/habits.types.ts';
+import type { User } from '../users/users.types.ts';
 import { CheckinsErrorCode } from './checkins.errors.ts';
 import type { CheckinsRepository } from './checkins.repository.ts';
 import { getDaysStreakForHabit, getWeeksStreakForHabit } from './checkins.streaks.ts';
@@ -18,14 +19,17 @@ export class CheckinsService {
     private readonly habits: HabitsRepository,
   ) {}
 
-  private validateCheckin(
-    habit: Habit | undefined,
-    date: IsoDate,
-  ): asserts habit is Habit {
+  private async getHabitOrThrow(habitId: Habit['id'], userId: User['id']): Promise<Habit> {
+    const habit = await this.habits.findById(habitId, userId);
     if (!habit) {
-      throw new NotFoundError(`Habit with given id does not exists`, HabitsErrorCode.NOT_FOUND);
+      throw new NotFoundError(`Habit with given id does not exist`, HabitsErrorCode.NOT_FOUND);
     }
+    return habit;
+  }
 
+  private assertDateNotInFuture(
+    date: IsoDate,
+  ) {
     if (date > getMaximumAllowableDate()) {
       throw new ValidationError(
         'It is not possible to perform a transaction with a future date',
@@ -34,9 +38,9 @@ export class CheckinsService {
     }
   }
 
-  async createCheckin(habitId: Habit['id'], date: IsoDate): Promise<CheckinSingleEntry> {
-    const habit = await this.habits.findById(habitId);
-    this.validateCheckin(habit, date);
+  async createCheckin(habitId: Habit['id'], userId: User['id'], date: IsoDate): Promise<CheckinSingleEntry> {
+    const habit = await this.getHabitOrThrow(habitId, userId);
+    this.assertDateNotInFuture(date);
 
     if (!habit.activeDays.includes(getISOWeekDay(date))) {
       throw new UnprocessableError(
@@ -49,7 +53,8 @@ export class CheckinsService {
     return { habitId, date };
   }
 
-  async deleteCheckin(habitId: Habit['id'], date: IsoDate): Promise<void> {
+  async deleteCheckin(habitId: Habit['id'], userId: User['id'], date: IsoDate): Promise<void> {
+    await this.getHabitOrThrow(habitId, userId);
     const isDeleted = await this.checkins.delete(habitId, date);
 
     if (!isDeleted) {
@@ -61,6 +66,7 @@ export class CheckinsService {
   }
 
   async getCheckinsByDateRange(
+    userId: User['id'],
     range: DateRange,
   ): Promise<CheckinSingleEntry[]> {
     if (range.to && range.to < range.from) {
@@ -70,18 +76,20 @@ export class CheckinsService {
       );
     }
 
-    return await this.checkins.findAll({
+    return await this.checkins.findAll(userId, {
       from: range.from,
       to: range.to ?? getMaximumAllowableDate(),
     });
   }
 
   async getStatistics(
+    userId: User['id'],
     today: IsoDate,
   ): Promise<CheckinStatistics> {
-    const habits = await this.habits.findAll();
+    const habits = await this.habits.findAll(userId);
     return Promise.all(habits.map(async (habit) => {
-      const checkins = new Set(await this.checkins.findByHabitId(habit.id));
+      const checkins
+        = new Set(await this.checkins.findByHabitId(habit.id));
       return {
         habitId: habit.id,
         dayStreak: getDaysStreakForHabit(habit, checkins, today),

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 import { NotFoundError, ValidationError } from '../../shared/errors.ts';
-import type { CheckinsRepository } from '../checkins/checkins.repository.ts';
+import type { User } from '../users/users.types.ts';
 import { HabitsErrorCode } from './habits.errors.ts';
 import type { HabitsRepository } from './habits.repository.ts';
 import type { CreateHabitInput, Habit, UpdateHabitInput } from './habits.types.ts';
@@ -13,7 +13,6 @@ export class HabitsService {
   // }
   constructor(
     private readonly habits: HabitsRepository,
-    private readonly checkins: CheckinsRepository,
   ) {}
 
   private normalizeHabit(habit: Habit): Habit {
@@ -56,12 +55,12 @@ export class HabitsService {
     }
   }
 
-  async getHabitsList(): Promise<Habit[]> {
-    return this.habits.findAll();
+  async getHabitsList(userId: User['id']): Promise<Habit[]> {
+    return this.habits.findAll(userId);
   }
 
-  async getHabitById(id: Habit['id']): Promise<Habit> {
-    const habit = await this.habits.findById(id);
+  async getHabitById(id: Habit['id'], userId: User['id']): Promise<Habit> {
+    const habit = await this.habits.findById(id, userId);
 
     if (!habit) {
       throw new NotFoundError(
@@ -73,18 +72,19 @@ export class HabitsService {
     return habit;
   }
 
-  async createHabit(input: CreateHabitInput): Promise<Habit> {
+  async createHabit(input: CreateHabitInput, userId: User['id']): Promise<Habit> {
     const habit: Habit = this.normalizeHabit({
       ...input,
       id: randomUUID(),
       createdAt: new Date().toISOString(),
+      userId,
     });
     this.validateHabit(habit);
     return this.habits.create(habit);
   }
 
-  async updateHabit(id: Habit['id'], input: UpdateHabitInput): Promise<Habit> {
-    const existing = await this.habits.findById(id);
+  async updateHabit(id: Habit['id'], input: UpdateHabitInput, userId: User['id']): Promise<Habit> {
+    const existing = await this.habits.findById(id, userId);
 
     if (!existing) {
       throw new NotFoundError(
@@ -100,18 +100,16 @@ export class HabitsService {
       createdAt: existing.createdAt,
     });
     this.validateHabit(updated);
-    return this.habits.update(updated);
+    return this.habits.update(updated, userId);
   }
 
-  async deleteHabit(id: Habit['id']): Promise<void> {
-    const isDeleted = await this.habits.delete(id);
+  async deleteHabit(id: Habit['id'], userId: User['id']): Promise<void> {
+    const isDeleted = await this.habits.delete(id, userId);
     if (!isDeleted) {
       throw new NotFoundError(
         `Habit with id ${id} not found`,
         HabitsErrorCode.NOT_FOUND,
       );
     }
-
-    await this.checkins.deleteByHabitId(id);
   }
 }

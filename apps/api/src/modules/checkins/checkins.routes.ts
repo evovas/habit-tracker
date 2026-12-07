@@ -1,6 +1,7 @@
 import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox';
 
 import { DateRangeQuerySchema } from '../../shared/schemas.ts';
+import { requireUser } from '../auth/auth.plugin.ts';
 import {
   CheckinListResponseSchema,
   CheckinParamsSchema,
@@ -28,6 +29,7 @@ FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
         schema: {
           tags: ['checkins'],
           summary: 'Отметить привычку выполненной для даты',
+          security: [{ cookieAuth: [] }],
           body: CreateCheckinBodySchema,
           params: HabitIdParamsSchema,
           response: {
@@ -38,6 +40,7 @@ FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
       async (request, reply) => {
         const checkinEntry = await checkinsService.createCheckin(
           request.params.habitId,
+          requireUser(request).id,
           request.body.date,
         );
         void reply.code(201).send(checkinEntry);
@@ -50,12 +53,14 @@ FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
         schema: {
           tags: ['checkins'],
           summary: 'Отметить привычку НЕвыполненной для даты',
+          security: [{ cookieAuth: [] }],
           params: CheckinParamsSchema,
         },
       },
       async (request, reply) => {
         await checkinsService.deleteCheckin(
           request.params.habitId,
+          requireUser(request).id,
           request.params.date,
         );
         void reply.code(204).send();
@@ -75,6 +80,7 @@ FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
         schema: {
           tags: ['checkins'],
           summary: 'Получить список всех отметок в заданном временном диапазоне',
+          security: [{ cookieAuth: [] }],
           querystring: DateRangeQuerySchema,
           response: {
             200: CheckinListResponseSchema,
@@ -82,7 +88,7 @@ FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
         },
       },
       async (request) =>
-        checkinsService.getCheckinsByDateRange({
+        checkinsService.getCheckinsByDateRange(requireUser(request).id, {
           from: request.query.from,
           to: request.query.to,
         }),
@@ -94,6 +100,7 @@ FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
         schema: {
           tags: ['checkins'],
           summary: 'Получить статистику по привычкам',
+          security: [{ cookieAuth: [] }],
           querystring: TodayQuerySchema,
           response: {
             200: CheckinStatisticsSchema,
@@ -101,6 +108,9 @@ FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
         },
       },
       async (request) =>
-        checkinsService.getStatistics(request.query.today),
+        checkinsService.getStatistics(
+          requireUser(request).id,
+          request.query.today,
+        ),
     );
   };

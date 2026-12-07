@@ -1,6 +1,7 @@
-import { asc, eq } from 'drizzle-orm';
+import { and, asc, eq } from 'drizzle-orm';
 
 import type { Db } from '../../db/client.ts';
+import type { User } from '../users/users.types.ts';
 import type { HabitsRepository } from './habits.repository.ts';
 import { habitsTable } from './habits.table.ts';
 import type { Habit } from './habits.types.ts';
@@ -9,6 +10,7 @@ type HabitRow = typeof habitsTable.$inferSelect;
 
 const toHabit = (row: HabitRow): Habit => ({
   id: row.id,
+  userId: row.userId,
   name: row.name,
   activeDays: row.activeDays,
   weekGoal: row.weekGoal,
@@ -23,20 +25,21 @@ const toRow = (habit: Habit): HabitRow => ({
 export class PostgresHabitsRepository implements HabitsRepository {
   constructor(private readonly db: Db) {}
 
-  async findAll() {
+  async findAll(userId: User['id']) {
     const rows = await this.db
       .select()
       .from(habitsTable)
+      .where(eq(habitsTable.userId, userId))
       .orderBy(asc(habitsTable.createdAt));
 
     return rows.map(toHabit);
   }
 
-  async findById(id: Habit['id']) {
+  async findById(id: Habit['id'], userId: User['id']) {
     const [row] = await this.db
       .select()
       .from(habitsTable)
-      .where(eq(habitsTable.id, id))
+      .where(and(eq(habitsTable.id, id), eq(habitsTable.userId, userId)))
       .limit(1);
 
     return row ? toHabit(row) : undefined;
@@ -55,13 +58,13 @@ export class PostgresHabitsRepository implements HabitsRepository {
     return toHabit(row);
   }
 
-  async update(data: Habit) {
+  async update(data: Habit, userId: User['id']) {
     const { id, ...changes } = toRow(data);
 
     const [row] = await this.db
       .update(habitsTable)
       .set(changes)
-      .where(eq(habitsTable.id, id))
+      .where(and(eq(habitsTable.id, id), eq(habitsTable.userId, userId)))
       .returning();
 
     if (!row) {
@@ -71,10 +74,10 @@ export class PostgresHabitsRepository implements HabitsRepository {
     return toHabit(row);
   }
 
-  async delete(id: Habit['id']) {
+  async delete(id: Habit['id'], userId: User['id']) {
     const deleted = await this.db
       .delete(habitsTable)
-      .where(eq(habitsTable.id, id))
+      .where(and(eq(habitsTable.id, id), eq(habitsTable.userId, userId)))
       .returning({ id: habitsTable.id });
 
     return deleted.length > 0;

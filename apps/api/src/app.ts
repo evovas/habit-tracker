@@ -85,7 +85,7 @@ export const buildApp = (config: Config) => {
     authRepository,
     { sessionTtlDays: config.SESSION_TTL_DAYS },
   );
-  const habitsService = new HabitsService(habitsRepository, checkinsRepository);
+  const habitsService = new HabitsService(habitsRepository);
   const checkinsService
     = new CheckinsService(checkinsRepository, habitsRepository);
 

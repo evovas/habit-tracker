@@ -4,7 +4,9 @@ import type { Db } from '../../db/client.ts';
 import { isUniqueViolation } from '../../db/errors.ts';
 import { ConflictError } from '../../shared/errors.ts';
 import type { DateRangeOptional, DateRangeStrict, IsoDate } from '../../shared/types.ts';
+import { habitsTable } from '../habits/habits.table.ts';
 import type { Habit } from '../habits/habits.types.ts';
+import type { User } from '../users/users.types.ts';
 import { CheckinsErrorCode } from './checkins.errors.ts';
 import type { CheckinsRepository } from './checkins.repository.ts';
 import { checkinsTable } from './checkins.table.ts';
@@ -12,11 +14,16 @@ import { checkinsTable } from './checkins.table.ts';
 export class PostgresCheckinsRepository implements CheckinsRepository {
   constructor(private readonly db: Db) {}
 
-  async findAll(range: DateRangeStrict) {
+  async findAll(userId: User['id'], range: DateRangeStrict) {
     return await this.db
-      .select()
+      .select({
+        habitId: checkinsTable.habitId,
+        date: checkinsTable.date,
+      })
       .from(checkinsTable)
+      .innerJoin(habitsTable, eq(habitsTable.id, checkinsTable.habitId))
       .where(and(
+        eq(habitsTable.userId, userId),
         gte(checkinsTable.date, range.from),
         lte(checkinsTable.date, range.to),
       ))
@@ -28,7 +35,7 @@ export class PostgresCheckinsRepository implements CheckinsRepository {
 
   async findByHabitId(habitId: Habit['id'], range?: DateRangeOptional) {
     const rows = await this.db
-      .select()
+      .select({ date: checkinsTable.date })
       .from(checkinsTable)
       .where(and(
         eq(checkinsTable.habitId, habitId),
@@ -67,11 +74,5 @@ export class PostgresCheckinsRepository implements CheckinsRepository {
       .returning();
 
     return rows.length > 0;
-  }
-
-  async deleteByHabitId(habitId: Habit['id']) {
-    await this.db
-      .delete(checkinsTable)
-      .where(eq(checkinsTable.habitId, habitId));
   }
 }

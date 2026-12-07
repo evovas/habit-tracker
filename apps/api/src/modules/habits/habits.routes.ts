@@ -1,6 +1,7 @@
 import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox';
 import { Type } from 'typebox';
 
+import { requireUser } from '../auth/auth.plugin.ts';
 import { CreateHabitBodySchema, HabitResponseSchema, IdParamsSchema, UpdateHabitBodySchema } from './habits.schemas.ts';
 import type { HabitsService } from './habits.service.ts';
 
@@ -19,10 +20,11 @@ export const habitsRoutes: FastifyPluginAsyncTypebox<HabitsRoutesOptions>
         schema: {
           tags: ['habits'],
           summary: 'Получить список всех привычек',
+          security: [{ cookieAuth: [] }],
           response: { 200: Type.Array(HabitResponseSchema) },
         },
       },
-      async () => habitsService.getHabitsList(),
+      async (request) => habitsService.getHabitsList(requireUser(request).id),
     );
 
     fastify.get(
@@ -31,12 +33,13 @@ export const habitsRoutes: FastifyPluginAsyncTypebox<HabitsRoutesOptions>
         schema: {
           tags: ['habits'],
           summary: 'Получить привычку по id',
+          security: [{ cookieAuth: [] }],
           params: IdParamsSchema,
           response: { 200: HabitResponseSchema },
         },
       },
       async (request) =>
-        habitsService.getHabitById(request.params.id),
+        habitsService.getHabitById(request.params.id, requireUser(request).id),
     );
 
     fastify.post(
@@ -45,12 +48,16 @@ export const habitsRoutes: FastifyPluginAsyncTypebox<HabitsRoutesOptions>
         schema: {
           tags: ['habits'],
           summary: 'Создать привычку',
+          security: [{ cookieAuth: [] }],
           body: CreateHabitBodySchema,
           response: { 201: HabitResponseSchema },
         },
       },
       async (request, reply) => {
-        const habit = await habitsService.createHabit(request.body);
+        const habit = await habitsService.createHabit(
+          request.body,
+          requireUser(request).id,
+        );
         void reply.code(201);
         return habit;
       },
@@ -62,13 +69,18 @@ export const habitsRoutes: FastifyPluginAsyncTypebox<HabitsRoutesOptions>
         schema: {
           tags: ['habits'],
           summary: 'Изменить привычку',
+          security: [{ cookieAuth: [] }],
           params: IdParamsSchema,
           body: UpdateHabitBodySchema,
           response: { 200: HabitResponseSchema },
         },
       },
       async (request) =>
-        habitsService.updateHabit(request.params.id, request.body),
+        habitsService.updateHabit(
+          request.params.id,
+          request.body,
+          requireUser(request).id,
+        ),
     );
 
     fastify.delete(
@@ -77,12 +89,16 @@ export const habitsRoutes: FastifyPluginAsyncTypebox<HabitsRoutesOptions>
         schema: {
           tags: ['habits'],
           summary: 'Удалить привычку',
+          security: [{ cookieAuth: [] }],
           params: IdParamsSchema,
           response: { 204: Type.Null({ description: 'Удалено' }) },
         },
       },
       async (request, reply) => {
-        await habitsService.deleteHabit(request.params.id);
+        await habitsService.deleteHabit(
+          request.params.id,
+          requireUser(request).id,
+        );
         void reply.code(204).send(null);
       },
     );
