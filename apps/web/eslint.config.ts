@@ -81,6 +81,9 @@ export default defineConfig(
         ignoreUrls: true,
         ignorePattern: 'd=.*|<!--.*|className=.*|src=.*|href=.*',
       }],
+      '@stylistic/list-style': 'off',
+      '@stylistic/array-bracket-spacing': ['error', 'never'],
+      '@stylistic/object-curly-spacing': ['error', 'always'],
 
       // Имена файлов и папок: компоненты в PascalCase, хуки (useFoo.ts) —
       // camelCase в любом слайсе FSD, остальное в kebab-case. Шаблоны не
