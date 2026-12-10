@@ -6,6 +6,7 @@ import { parseError } from './error-handler.ts';
 
 export const apiClient = create({
   baseURL: env.apiUrl,
+  withCredentials: true,
 });
 
 const onResponseSuccess = (response: AxiosResponse) => response;

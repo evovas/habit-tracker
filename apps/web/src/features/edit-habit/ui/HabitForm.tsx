@@ -14,7 +14,7 @@ import {
 
 import { parseHabitFormError } from '../api/habit-form.error-handler.ts';
 import { zHabitForm } from '../model/habit-form.schema.ts';
-import type { FormErrorState, HabitFormInput, HabitFormOutput } from '../model/habit-form.types.ts';
+import type { HabitFormErrorState, HabitFormInput, HabitFormOutput } from '../model/habit-form.types.ts';
 import { useSaveHabit } from '../model/useSaveHabit.ts';
 import s from './HabitForm.module.scss';
 
@@ -31,7 +31,7 @@ interface FrequencyOption {
 }
 
 const FULL_WEEK_DAYS = [1, 2, 3, 4, 5, 6, 7] as const;
-const DEFAULT_ERROR_STATE: FormErrorState = {
+const DEFAULT_ERROR_STATE: HabitFormErrorState = {
   name: [],
   activeDays: [],
   weekGoal: [],
@@ -97,7 +97,8 @@ export const HabitForm = ({
     ...DEFAULT_ERROR_STATE,
     ...(isOnceSubmitted ? flattenError(validateForm().error) : {}),
   };
-  const [serverErrors, setServerErrors] = useState<Partial<FormErrorState>>({});
+  const [serverErrors, setServerErrors]
+    = useState<Partial<HabitFormErrorState>>({});
   const errors = {
     ...clientErrors,
     ...serverErrors,

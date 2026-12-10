@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router';
 import { replace } from 'react-router';
 
+import { PageAuth } from '@/pages/auth';
 import { habitDetailsLoader, PageHabitDetails } from '@/pages/habit-details';
 import { PageHabits } from '@/pages/habits';
 import { PageToday } from '@/pages/today';
@@ -14,6 +15,13 @@ export const routes: RouteObject[] = [
   {
     path: '*',
     loader: () => replace(Route.TODAY),
+  },
+  {
+    Component: PageAuth,
+    path: Route.AUTH,
+    handle: {
+      title: 'Auth',
+    },
   },
   {
     Component: AppLayout,

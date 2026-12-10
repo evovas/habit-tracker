@@ -2,16 +2,28 @@ import '@/shared/ui/styles/variables.css';
 import './styles/index.css';
 
 import { Toaster } from 'react-hot-toast';
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, matchPath } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
+
+import { userQueryOptions } from '@/entities/user';
+import { queryClient, setUnauthorizedHandler } from '@/shared/api';
+import { Route } from '@/shared/config';
 
 import { routes } from './routes.ts';
 import { TanStackQueryProvider } from './TanStackQueryProvider.tsx';
 
 const router = createBrowserRouter(routes);
 
+setUnauthorizedHandler(() => {
+  queryClient.setQueryData(userQueryOptions.profile().queryKey, null);
+  if (matchPath(router.state.location.pathname, Route.AUTH)) {
+    return;
+  }
+  void router.navigate(Route.AUTH, { replace: true });
+});
+
 const App = () => (
-  <TanStackQueryProvider>
+  <TanStackQueryProvider queryClient={queryClient}>
     <RouterProvider router={router} />
     <Toaster />
   </TanStackQueryProvider>

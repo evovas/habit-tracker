@@ -95,11 +95,11 @@ export class AuthService {
   async getUserBySessionToken(token: string): Promise<UserResponse> {
     const session = await this.sessions.getById(hashSessionToken(token));
     if (!session) {
-      throw new UnauthorizedError('Invalid session token', AuthErrorCode.UNAUTHORIZED);
+      throw new UnauthorizedError('Invalid session token');
     }
     if (session.expiresAt < new Date().toISOString()) {
       await this.sessions.deleteById(session.id);
-      throw new UnauthorizedError('Session expired', AuthErrorCode.UNAUTHORIZED);
+      throw new UnauthorizedError('Session expired');
     }
 
     const user = await this.users.getById(session.userId);

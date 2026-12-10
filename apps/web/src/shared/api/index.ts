@@ -9,4 +9,4 @@ export {
   ResponseValidationError,
   UnexpectedError,
 } from './error-handler.ts';
-export { queryClient } from './query-client.ts';
+export { queryClient, setUnauthorizedHandler } from './query-client.ts';

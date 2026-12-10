@@ -76,6 +76,8 @@ const defaultErrorMessages = {
   RESPONSE_VALIDATION_ERROR: 'Something went wrong on our side. Please try again later.',
   INTERNAL_ERROR: 'Something went wrong on our side. Please try again later.',
   NETWORK: 'Can’t reach the server. Check your internet connection and try again.',
+  RATE_LIMITED: 'You have exceeded the rate limit. Please try again later.',
+  UNAUTHORIZED: 'You are not authorized to perform this action. Please log in and try again.',
   UNKNOWN: 'Something went wrong. Please try again.',
 };
 
@@ -121,6 +123,5 @@ export const parseError = (
       );
     }
   }
-
   return new UnexpectedError(error);
 };

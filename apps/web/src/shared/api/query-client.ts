@@ -31,6 +31,16 @@ const globalErrorHandler = (
   );
 };
 
+// oxlint-disable-next-line no-empty-function
+let unauthorizedHandler: (() => void) | null = null;
+
+export const setUnauthorizedHandler = (handler: () => void) => {
+  unauthorizedHandler = handler;
+};
+
+const isUnauthorized = (error: AppError) =>
+  error instanceof ApiError && error.code === 'UNAUTHORIZED';
+
 const MAX_RETRIES = 2;
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -50,6 +60,12 @@ export const queryClient = new QueryClient({
   mutationCache: new MutationCache({
     onError:
       (error, _variables, _context, mutation) => {
+        if (isUnauthorized(error)) {
+          if (unauthorizedHandler) {
+            unauthorizedHandler();
+          }
+          return;
+        }
         if (mutation.meta?.handlesApiErrors && error instanceof ApiError) {
           return;
         }
@@ -60,6 +76,12 @@ export const queryClient = new QueryClient({
   queryCache: new QueryCache({
     onError:
       (error, query) => {
+        if (isUnauthorized(error)) {
+          if (unauthorizedHandler) {
+            unauthorizedHandler();
+          }
+          return;
+        }
         if (query.state.data === undefined) {
           return;
         }

@@ -35,11 +35,6 @@ const menuItems: MenuItem[] = [
     icon: sidebarIcons.habits,
   },
   {
-    text: 'Statistics',
-    route: Route.STATISTICS,
-    icon: sidebarIcons.statistics,
-  },
-  {
     text: 'Settings',
     route: Route.SETTINGS,
     icon: sidebarIcons.settings,
