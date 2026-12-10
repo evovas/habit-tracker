@@ -7,6 +7,7 @@
     "dev": "pnpm --parallel --filter \"./apps/*\" dev",
     "dev:api": "pnpm --filter ./apps/api dev",
     "dev:web-react": "pnpm --filter ./apps/web-react dev",
+    "dev:web-nuxt": "pnpm --filter ./apps/web-nuxt dev",
     "build": "pnpm -r --if-present build",
     "lint": "pnpm -r --if-present lint",
     "test": "pnpm -r --if-present test"
