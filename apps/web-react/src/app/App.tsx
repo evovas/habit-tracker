@@ -1,4 +1,4 @@
-import '@/shared/ui/styles/variables.css';
+import '@habit-tracker/styles/variables.css';
 import './styles/index.css';
 
 import { Toaster } from 'react-hot-toast';

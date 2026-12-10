@@ -2,7 +2,7 @@
 
 // Типографика из стилей текста Figma (Text styles: display/*, heading/*,
 // body/*, caption/*, micro/*, overline/*).
-// Использование: @use "@/shared/ui/styles/typography" as typo;
+// Использование: @use "@habit-tracker/styles/typography" as typo;
 //                .title { @include typo.heading-l-regular; }
 // Семейство шрифта (Inter) задаётся глобально на body.
 

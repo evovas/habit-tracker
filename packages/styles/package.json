@@ -1,0 +1,15 @@
+{
+  "name": "@habit-tracker/styles",
+  "version": "1.0.0",
+  "license": "0BSD",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./variables.css": "./src/variables.css",
+    "./scaffolding.css": "./src/scaffolding.css",
+    "./breakpoints": "./src/_breakpoints.scss",
+    "./typography": "./src/_typography.scss",
+    "./visually-hidden": "./src/_visually-hidden.scss"
+  }
+}

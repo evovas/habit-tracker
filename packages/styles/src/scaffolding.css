@@ -22,11 +22,6 @@
     background-color: var(--canvas-color);
   }
 
-  /* stylelint-disable-next-line selector-max-id */
-  #root {
-    height: 100%;
-  }
-
   body:has(dialog:modal) {
     overflow: hidden;
     max-height: 100%;

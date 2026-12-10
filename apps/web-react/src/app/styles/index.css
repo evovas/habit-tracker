@@ -1,2 +1,9 @@
-@import "scaffolding.css";
+@import "@habit-tracker/styles/scaffolding.css";
 @import "react-loading-skeleton/dist/skeleton.css";
+
+@layer scaffolding {
+  /* stylelint-disable-next-line selector-max-id */
+  #root {
+    height: 100%;
+  }
+}
