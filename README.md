@@ -24,7 +24,7 @@
 
 | Путь       | Что                                                                 |
 | ---------- | ------------------------------------------------------------------- |
-| `apps/web` | React 19 + React Compiler, TypeScript, Vite, TanStack Query, React Router, Zod, Feature-Sliced Design, CSS Modules + SCSS |
+| `apps/web-react` | React 19 + React Compiler, TypeScript, Vite, TanStack Query, React Router, Zod, Feature-Sliced Design, CSS Modules + SCSS |
 | `apps/api` | Node.js, Fastify, Drizzle ORM, PostgreSQL, Docker, Vitest          |
 
 На что стоит посмотреть во фронтенде: оптимистичные обновления с откатом, типизированная обработка ошибок от HTTP-слоя до интерфейса, валидация форм на общих с доменом схемах, доступные модалки на нативном `<dialog>`.
@@ -50,7 +50,7 @@
 ```bash
 pnpm install
 cd apps/api && pnpm docker:up   # PostgreSQL + API
-pnpm dev:web                    # фронтенд на http://localhost:5173
+pnpm dev:web-react              # фронтенд на http://localhost:5173
 ```
 
 ## Лицензия

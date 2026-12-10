@@ -8,7 +8,7 @@ WORKDIR /app
 FROM base AS manifests
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .pnpmfile.cjs ./
 COPY apps/api/package.json ./apps/api/
-COPY apps/web/package.json ./apps/web/
+COPY apps/web-react/package.json ./apps/web-react/
 
 FROM manifests AS build
 RUN pnpm install --frozen-lockfile --filter ./apps/api
