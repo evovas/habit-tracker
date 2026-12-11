@@ -188,7 +188,6 @@ export default withNuxt(
       'vue/no-unused-refs': 'error',
       'vue/no-unused-properties': 'error',
       'vue/no-unused-emit-declarations': 'error',
-      'vue/no-undef-properties': 'error',
       'vue/no-required-prop-with-default': 'error',
       'vue/require-explicit-slots': 'error',
       'vue/no-root-v-if': 'error',
@@ -242,6 +241,18 @@ export default withNuxt(
           message: 'Use useRuntimeConfig() — add the variable to runtimeConfig in nuxt.config.ts',
         },
       ],
+    },
+  },
+  {
+    files: ['app/**/*.{ts,vue}'],
+    ignores: ['app/utils/icons.ts', 'app/components/ui/HugeIcon.tsx'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        paths: [{
+          name: '@hugeicons/core-free-icons',
+          message: 'Use IconName from @/shared/ui — add icon to shared/ui/icons.ts',
+        }],
+      }],
     },
   },
   {

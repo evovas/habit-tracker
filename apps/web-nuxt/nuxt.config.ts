@@ -1,7 +1,34 @@
+import { z } from 'zod';
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint'],
+  modules: [
+    '@nuxt/eslint',
+    '@nuxt/devtools',
+    '@nuxt/fonts',
+    '@nuxt/a11y',
+    '@vueuse/nuxt/module',
+  ],
   devtools: { enabled: true },
+  app: {
+    head: {
+      title: 'Daymark',
+      htmlAttrs: {
+        lang: 'en',
+      },
+    },
+  },
+  css: [
+    '@habit-tracker/styles/variables.css',
+    '@habit-tracker/styles/scaffolding.css',
+  ],
+  runtimeConfig: {
+    public: {
+      apiUrl: z.string().default('http://localhost:3000'),
+    },
+  },
+  devServer: {
+    port: 5173,
+  },
   future: {
     compatibilityVersion: 5,
   },
@@ -25,6 +52,12 @@ export default defineNuxtConfig({
         strict: true,
         tsconfigPath: './tsconfig.json',
       },
+    },
+  },
+  fonts: {
+    defaults: {
+      weights: [400, 500, 600, 700],
+      styles: ['normal'],
     },
   },
 });

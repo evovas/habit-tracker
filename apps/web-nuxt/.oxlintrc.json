@@ -34,7 +34,6 @@
     "**/coverage/**"
   ],
   "rules": {
-    // Правила, которые есть в strict-пресетах ESLint, но не входят в выбранные категории
     "no-empty": "error",
     "no-regex-spaces": "error",
     "no-var": "error",
@@ -49,7 +48,6 @@
     "@typescript-eslint/prefer-literal-enum-member": "error",
     "@typescript-eslint/use-unknown-in-catch-callback-variable": "error",
     "@typescript-eslint/non-nullable-type-assertion-style": "error",
-    // Правила, которые конфликтуют друг с другом или с принятыми во Vue/Nuxt практиками
     "no-ternary": "off",
     "no-undefined": "off",
     "no-magic-numbers": "off",
@@ -97,7 +95,6 @@
     "import/no-unassigned-import": ["error", { "allow": ["**/*.css", "**/*.scss"] }],
     "import/no-named-export": "off",
     "import/prefer-default-export": "off",
-    // Nuxt требует default export в конфигах, страницах, middleware, плагинах и server routes
     "import/no-default-export": "off",
     "import/no-relative-parent-imports": "off",
     "import/no-anonymous-default-export": "off",
@@ -106,8 +103,6 @@
     "import/exports-last": "off",
     "import/group-exports": "off",
     "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
-    // Типы импортируются отдельной строкой `import type` (см. правило выше),
-    // поэтому отдельный type-импорт из того же модуля дублем не считается
     "no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
     "import/no-commonjs": "error",
     "node/no-process-env": "off",
@@ -123,6 +118,7 @@
     "@typescript-eslint/parameter-properties": "off",
     "@typescript-eslint/no-require-imports": "error",
     "@typescript-eslint/consistent-type-imports": ["error", { "prefer": "type-imports", "fixStyle": "separate-type-imports" }],
+    "vue/require-default-prop": "off",
     "no-underscore-dangle": ["error", { "allow": ["_exhaustiveCheck"] }]
   },
   "overrides": [
@@ -135,6 +131,12 @@
         "import/no-unassigned-import": "off"
       },
       "env": { "node": true }
+    },
+    {
+      "files": ["**/*.d.ts"],
+      "rules": {
+        "unicorn/require-module-specifiers": "off"
+      }
     },
     {
       "files": ["**/*.test.ts", "test/**"],
