@@ -1,9 +1,14 @@
+import {
+  codeStyleRules,
+  formattingRules,
+  linterOptions,
+  maxLenOptions,
+  namingConventionRules,
+  plugins,
+} from '@habit-tracker/lint-config/eslint';
 import type { Linter } from 'eslint';
-import checkFile from 'eslint-plugin-check-file';
 import compat from 'eslint-plugin-compat';
 import oxlint from 'eslint-plugin-oxlint';
-import preferArrow from 'eslint-plugin-prefer-arrow-functions';
-import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import pluginVueA11y from 'eslint-plugin-vuejs-accessibility';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -44,93 +49,34 @@ export default withNuxt(
   compat.configs['flat/recommended'],
   {
     name: 'app/setup',
-    linterOptions: {
-      reportUnusedDisableDirectives: 'error',
-    },
+    linterOptions,
     languageOptions: {
       globals: {
         ...globals.browser,
         ...globals.es2021,
       },
     },
-    plugins: {
-      'prefer-arrow': preferArrow,
-      'check-file': checkFile,
-      'simple-import-sort': simpleImportSort,
-    },
+    plugins,
   },
   {
     name: 'app/rules',
     files: ['**/*.{js,mjs,cjs,ts,mts,cts,vue}'],
     rules: {
-      // Форматирование (в OXLint его нет)
-      '@stylistic/brace-style': ['error', '1tbs'],
-      '@stylistic/arrow-parens': ['error', 'always'],
+      ...formattingRules,
       '@stylistic/max-len': ['error', {
-        code: 80,
-        ignoreComments: true,
-        ignoreStrings: true,
-        ignoreTemplateLiterals: true,
+        ...maxLenOptions,
         ignoreUrls: true,
         ignorePattern: 'd=.*|<!--.*|class=.*|src=.*|href=.*',
       }],
 
-      'prefer-arrow/prefer-arrow-functions': ['error', {
-        disallowPrototype: true,
-        singleReturnOnly: false,
-        classPropertiesAllowed: false,
-      }],
-
-      'simple-import-sort/imports': 'error',
-      'simple-import-sort/exports': 'error',
+      ...codeStyleRules,
     },
   },
   {
     // Правило использует типы, поэтому только для TS и Vue
     name: 'app/naming-convention',
     files: TS_AND_VUE_FILES,
-    rules: {
-      // Имена переменных, функций и типов
-      '@typescript-eslint/naming-convention': ['error',
-        {
-          selector: 'default',
-          format: ['camelCase'],
-          leadingUnderscore: 'allow',
-          trailingUnderscore: 'forbid',
-        },
-        {
-          // PascalCase — для компонентов, UPPER_CASE — для констант
-          selector: 'variable',
-          format: ['camelCase', 'PascalCase', 'UPPER_CASE'],
-          leadingUnderscore: 'allow',
-        },
-        {
-          selector: 'function',
-          format: ['camelCase', 'PascalCase'],
-        },
-        {
-          selector: 'parameter',
-          format: ['camelCase', 'PascalCase'],
-          leadingUnderscore: 'allow',
-        },
-        {
-          selector: 'import',
-          format: ['camelCase', 'PascalCase'],
-        },
-        {
-          selector: 'objectLiteralProperty',
-          format: null,
-        },
-        {
-          selector: 'typeLike',
-          format: ['PascalCase'],
-        },
-        {
-          selector: 'enumMember',
-          format: ['PascalCase', 'UPPER_CASE'],
-        },
-      ],
-    },
+    rules: namingConventionRules,
   },
   {
     name: 'app/vue',
@@ -203,6 +149,11 @@ export default withNuxt(
       'vue/v-for-delimiter-style': ['error', 'in'],
       'vue/eqeqeq': ['error', 'always'],
       'vue/no-console': ['error', { allow: ['warn', 'error', 'info'] }],
+
+      // По умолчанию требуется и вложенный контрол, и атрибут for одновременно
+      'vuejs-accessibility/label-has-for': ['error', {
+        required: { some: ['nesting', 'id'] },
+      }],
     },
   },
   {

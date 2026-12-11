@@ -1,17 +1,23 @@
 import featureSliced from '@conarti/eslint-plugin-feature-sliced';
 import eslint from '@eslint/js';
 import eslintReact from '@eslint-react/eslint-plugin';
+import {
+  codeStyleRules,
+  formattingRules,
+  linterOptions,
+  maxLenOptions,
+  namingConventionRules,
+  plugins,
+  stylisticOptions,
+} from '@habit-tracker/lint-config/eslint';
 import stylistic from '@stylistic/eslint-plugin';
 import { defineConfig, globalIgnores } from 'eslint/config';
-import checkFile from 'eslint-plugin-check-file';
 import compat from 'eslint-plugin-compat';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import oxlint from 'eslint-plugin-oxlint';
-import preferArrow from 'eslint-plugin-prefer-arrow-functions';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefreshPlugin from 'eslint-plugin-react-refresh';
 import reactYouMightNotNeedAnEffect from 'eslint-plugin-react-you-might-not-need-an-effect';
-import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -36,15 +42,11 @@ export default defineConfig(
   reactYouMightNotNeedAnEffect.configs.strict,
   compat.configs['flat/recommended'],
   stylistic.configs.customize({
-    indent: 2,
-    quotes: 'single',
-    semi: true,
+    ...stylisticOptions,
     jsx: true,
   }),
   {
-    linterOptions: {
-      reportUnusedDisableDirectives: 'error',
-    },
+    linterOptions,
     languageOptions: {
       parserOptions: {
         projectService: {
@@ -64,26 +66,14 @@ export default defineConfig(
       ecmaVersion: 'latest',
       sourceType: 'module',
     },
-    plugins: {
-      'prefer-arrow': preferArrow,
-      'check-file': checkFile,
-      'simple-import-sort': simpleImportSort,
-    },
+    plugins,
     rules: {
-      // Форматирование (в OXLint его нет)
-      '@stylistic/arrow-parens': ['error', 'always'],
-      '@stylistic/brace-style': ['error', '1tbs'],
+      ...formattingRules,
       '@stylistic/max-len': ['error', {
-        code: 80,
-        ignoreComments: true,
-        ignoreStrings: true,
-        ignoreTemplateLiterals: true,
+        ...maxLenOptions,
         ignoreUrls: true,
         ignorePattern: 'd=.*|<!--.*|className=.*|src=.*|href=.*',
       }],
-      '@stylistic/list-style': 'off',
-      '@stylistic/array-bracket-spacing': ['error', 'never'],
-      '@stylistic/object-curly-spacing': ['error', 'always'],
 
       // Имена файлов и папок: компоненты в PascalCase, хуки (useFoo.ts) —
       // camelCase в любом слайсе FSD, остальное в kebab-case. Шаблоны не
@@ -102,57 +92,11 @@ export default defineConfig(
         ignoreWords: ['@x'],
       }],
 
-      // Имена переменных, функций и типов
-      '@typescript-eslint/naming-convention': ['error',
-        {
-          selector: 'default',
-          format: ['camelCase'],
-          leadingUnderscore: 'allow',
-          trailingUnderscore: 'forbid',
-        },
-        {
-          // PascalCase — для компонентов, UPPER_CASE — для констант
-          selector: 'variable',
-          format: ['camelCase', 'PascalCase', 'UPPER_CASE'],
-          leadingUnderscore: 'allow',
-        },
-        {
-          selector: 'function',
-          format: ['camelCase', 'PascalCase'],
-        },
-        {
-          selector: 'parameter',
-          format: ['camelCase', 'PascalCase'],
-          leadingUnderscore: 'allow',
-        },
-        {
-          selector: 'import',
-          format: ['camelCase', 'PascalCase'],
-        },
-        {
-          selector: 'objectLiteralProperty',
-          format: null,
-        },
-        {
-          selector: 'typeLike',
-          format: ['PascalCase'],
-        },
-        {
-          selector: 'enumMember',
-          format: ['PascalCase', 'UPPER_CASE'],
-        },
-      ],
+      ...namingConventionRules,
 
       '@stylistic/jsx-one-expression-per-line': 'off',
 
-      'prefer-arrow/prefer-arrow-functions': ['error', {
-        disallowPrototype: true,
-        singleReturnOnly: false,
-        classPropertiesAllowed: false,
-      }],
-
-      'simple-import-sort/imports': 'error',
-      'simple-import-sort/exports': 'error',
+      ...codeStyleRules,
       // Дубли правил OXLint (react/*, react-hooks/*) — проверяет OXLint
       '@eslint-react/no-array-index-key': 'off',
       '@eslint-react/jsx-no-children-prop': 'off',

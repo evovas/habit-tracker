@@ -1,10 +1,14 @@
 import eslint from '@eslint/js';
+import {
+  codeStyleRules,
+  formattingRules,
+  linterOptions,
+  plugins,
+  stylisticOptions,
+} from '@habit-tracker/lint-config/eslint';
 import stylistic from '@stylistic/eslint-plugin';
 import { defineConfig, globalIgnores } from 'eslint/config';
-import checkFile from 'eslint-plugin-check-file';
 import oxlint from 'eslint-plugin-oxlint';
-import preferArrow from 'eslint-plugin-prefer-arrow-functions';
-import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -16,16 +20,15 @@ export default defineConfig(
   eslint.configs.recommended,
   tseslint.configs.strict,
   tseslint.configs.stylistic,
-  stylistic.configs.customize({
-    indent: 2,
-    quotes: 'single',
-    semi: true,
-  }),
+  stylistic.configs.customize(stylisticOptions),
   globalIgnores([
     '**/node_modules/**',
     '**/dist/**',
     '**/coverage/**',
   ]),
+  {
+    linterOptions,
+  },
   {
     files: ['**/*.{js,mjs,ts,mts}'],
     languageOptions: {
@@ -36,20 +39,9 @@ export default defineConfig(
       ecmaVersion: 'latest',
       sourceType: 'module',
     },
-    plugins: {
-      'prefer-arrow': preferArrow,
-      'check-file': checkFile,
-      'simple-import-sort': simpleImportSort,
-    },
+    plugins,
     rules: {
-      '@stylistic/arrow-parens': ['error', 'always'],
-      '@stylistic/brace-style': ['error', '1tbs'],
-      '@stylistic/max-len': ['error', {
-        code: 80,
-        ignoreComments: true,
-        ignoreStrings: true,
-        ignoreTemplateLiterals: true,
-      }],
+      ...formattingRules,
       'check-file/filename-naming-convention': ['error', {
         'src/**/*.!(test).ts': 'KEBAB_CASE',
       },
@@ -85,14 +77,8 @@ export default defineConfig(
       'radix': 'error',
       // end rules from htmlacademy config
 
-      'prefer-arrow/prefer-arrow-functions': ['error', {
-        disallowPrototype: true,
-        singleReturnOnly: false,
-        classPropertiesAllowed: false,
-      }],
+      ...codeStyleRules,
       'prefer-arrow-callback': ['error', { allowNamedFunctions: true }],
-      'simple-import-sort/imports': 'error',
-      'simple-import-sort/exports': 'error',
     },
   },
   ...oxlint.buildFromOxlintConfigFile('./.oxlintrc.json'),

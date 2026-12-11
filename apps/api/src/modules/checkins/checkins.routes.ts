@@ -18,7 +18,7 @@ interface CheckinsRoutesOptions {
 }
 
 export const habitCheckinsRoutes:
-FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
+  FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
   = async (
     fastify,
     { checkinsService },
@@ -69,7 +69,7 @@ FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
   };
 
 export const checkinsRoutes:
-FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
+  FastifyPluginAsyncTypebox<CheckinsRoutesOptions>
   = async (
     fastify,
     { checkinsService },
