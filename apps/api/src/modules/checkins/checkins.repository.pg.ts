@@ -1,3 +1,4 @@
+import { CHECKIN_ERROR_CODES } from '@habit-tracker/core/error-codes';
 import { and, asc, eq, gte, lte } from 'drizzle-orm';
 
 import type { Db } from '../../db/client.ts';
@@ -7,7 +8,6 @@ import type { DateRangeOptional, DateRangeStrict, IsoDate } from '../../shared/t
 import { habitsTable } from '../habits/habits.table.ts';
 import type { Habit } from '../habits/habits.types.ts';
 import type { User } from '../users/users.types.ts';
-import { CheckinsErrorCode } from './checkins.errors.ts';
 import type { CheckinsRepository } from './checkins.repository.ts';
 import { checkinsTable } from './checkins.table.ts';
 
@@ -56,7 +56,7 @@ export class PostgresCheckinsRepository implements CheckinsRepository {
       if (isUniqueViolation(err)) {
         throw new ConflictError(
           `Checkin with habitId ${habitId} and given date already exists`,
-          CheckinsErrorCode.ALREADY_EXISTS,
+          CHECKIN_ERROR_CODES.ALREADY_EXISTS,
         );
       }
       throw err;

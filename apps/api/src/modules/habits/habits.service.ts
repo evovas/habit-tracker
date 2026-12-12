@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto';
 
+import { HABIT_ERROR_CODES } from '@habit-tracker/core/error-codes';
+
 import { NotFoundError, ValidationError } from '../../shared/errors.ts';
 import type { User } from '../users/users.types.ts';
-import { HabitsErrorCode } from './habits.errors.ts';
 import type { HabitsRepository } from './habits.repository.ts';
 import type { CreateHabitInput, Habit, UpdateHabitInput } from './habits.types.ts';
 
@@ -29,28 +30,28 @@ export class HabitsService {
     if (!activeDays.length) {
       throw new ValidationError(
         'activeDays can\'t be empty',
-        HabitsErrorCode.DAYS_EMPTY,
+        HABIT_ERROR_CODES.DAYS_EMPTY,
       );
     }
 
     if (activeDays.length > new Set(activeDays).size) {
       throw new ValidationError(
         'Entries in the activeDays must be unique',
-        HabitsErrorCode.DAYS_NOT_UNIQUE,
+        HABIT_ERROR_CODES.DAYS_NOT_UNIQUE,
       );
     }
 
     if (weekGoal > activeDays.length) {
       throw new ValidationError(
         'weekGoal can\'t be greater than activeDays count',
-        HabitsErrorCode.GOAL_EXCEEDS_DAYS,
+        HABIT_ERROR_CODES.GOAL_EXCEEDS_DAYS,
       );
     }
 
     if (!name) {
       throw new ValidationError(
         'name can\'t be empty',
-        HabitsErrorCode.NAME_EMPTY,
+        HABIT_ERROR_CODES.NAME_EMPTY,
       );
     }
   }
@@ -65,7 +66,7 @@ export class HabitsService {
     if (!habit) {
       throw new NotFoundError(
         `Habit with id ${id} not found`,
-        HabitsErrorCode.NOT_FOUND,
+        HABIT_ERROR_CODES.NOT_FOUND,
       );
     }
 
@@ -89,7 +90,7 @@ export class HabitsService {
     if (!existing) {
       throw new NotFoundError(
         `Habit with id ${id} not found`,
-        HabitsErrorCode.NOT_FOUND,
+        HABIT_ERROR_CODES.NOT_FOUND,
       );
     }
 
@@ -108,7 +109,7 @@ export class HabitsService {
     if (!isDeleted) {
       throw new NotFoundError(
         `Habit with id ${id} not found`,
-        HabitsErrorCode.NOT_FOUND,
+        HABIT_ERROR_CODES.NOT_FOUND,
       );
     }
   }

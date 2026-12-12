@@ -1,16 +1,18 @@
-export interface ErrorCodeRegistry {
-  UNAUTHORIZED: true;
-  NOT_FOUND: true;
-  VALIDATION_ERROR: true;
-  CONFLICT: true;
-  RATE_LIMITED: true;
-  UNPROCESSABLE: true;
-  BAD_REQUEST: true;
-  ROUTE_NOT_FOUND: true;
-  INTERNAL_ERROR: true;
-}
+import {
+  API_ERROR_CODES,
+  type ApiErrorCode,
+  type AuthErrorCode,
+  type CheckinErrorCode,
+  type HabitErrorCode,
+  type UserErrorCode,
+} from '@habit-tracker/core/error-codes';
 
-export type ErrorCode = keyof ErrorCodeRegistry;
+export type ErrorCode
+  = ApiErrorCode
+    | AuthErrorCode
+    | CheckinErrorCode
+    | HabitErrorCode
+    | UserErrorCode;
 
 export class AppError extends Error {
   constructor(
@@ -24,37 +26,37 @@ export class AppError extends Error {
 }
 
 export class ValidationError extends AppError {
-  constructor(message = 'Request Validation Error', code: ErrorCode = 'VALIDATION_ERROR') {
+  constructor(message = 'Request Validation Error', code: ErrorCode = API_ERROR_CODES.VALIDATION_ERROR) {
     super(message, 400, code);
   }
 }
 
 export class UnauthorizedError extends AppError {
-  constructor(message = 'Unauthorized', code: ErrorCode = 'UNAUTHORIZED') {
+  constructor(message = 'Unauthorized', code: ErrorCode = API_ERROR_CODES.UNAUTHORIZED) {
     super(message, 401, code);
   }
 }
 
 export class NotFoundError extends AppError {
-  constructor(message = 'Resource not found', code: ErrorCode = 'NOT_FOUND') {
+  constructor(message = 'Resource not found', code: ErrorCode = API_ERROR_CODES.NOT_FOUND) {
     super(message, 404, code);
   }
 }
 
 export class ConflictError extends AppError {
-  constructor(message = 'Conflict', code: ErrorCode = 'CONFLICT') {
+  constructor(message = 'Conflict', code: ErrorCode = API_ERROR_CODES.CONFLICT) {
     super(message, 409, code);
   }
 }
 
 export class UnprocessableError extends AppError {
-  constructor(message = 'Unprocessable Content Error', code: ErrorCode = 'UNPROCESSABLE') {
+  constructor(message = 'Unprocessable Content Error', code: ErrorCode = API_ERROR_CODES.UNPROCESSABLE) {
     super(message, 422, code);
   }
 }
 
 export class TooManyRequestsError extends AppError {
-  constructor(message = 'Too many requests', code: ErrorCode = 'RATE_LIMITED') {
+  constructor(message = 'Too many requests', code: ErrorCode = API_ERROR_CODES.RATE_LIMITED) {
     super(message, 429, code);
   }
 }

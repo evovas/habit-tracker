@@ -56,6 +56,7 @@
     "@fastify/swagger": "^9.9.5",
     "@fastify/swagger-ui": "^6.1.5",
     "@fastify/type-provider-typebox": "^6.3.1",
+    "@habit-tracker/core": "workspace:*",
     "dayjs": "catalog:",
     "drizzle-orm": "^0.45.4",
     "env-schema": "^8.0.2",

@@ -1,12 +1,13 @@
 import { randomUUID } from 'node:crypto';
 
+import { AUTH_ERROR_CODES } from '@habit-tracker/core/error-codes';
+
 import { daysToMs } from '../../shared/dates.ts';
 import { UnauthorizedError } from '../../shared/errors.ts';
 import { hashPassword, verifyPassword } from '../../shared/password.ts';
 import type { UsersRepository } from '../users/users.repository.ts';
 import type { User, UserResponse } from '../users/users.types.ts';
 import { generateSessionToken, hashSessionToken } from './auth.crypto.ts';
-import { AuthErrorCode } from './auth.errors.ts';
 import type { SessionsRepository } from './auth.repository.ts';
 import type { LoginInputUser, RegisterInputUser } from './auth.types.ts';
 
@@ -69,14 +70,14 @@ export class AuthService {
     const normalizedData = this.normalizeUserInput(data);
     const user = await this.users.getByEmail(normalizedData.email);
     if (!user) {
-      throw new UnauthorizedError('Invalid email or password', AuthErrorCode.INVALID_CREDENTIALS);
+      throw new UnauthorizedError('Invalid email or password', AUTH_ERROR_CODES.INVALID_CREDENTIALS);
     }
     const isVerified = await verifyPassword(
       normalizedData.password,
       user.passwordHash,
     );
     if (!isVerified) {
-      throw new UnauthorizedError('Invalid email or password', AuthErrorCode.INVALID_CREDENTIALS);
+      throw new UnauthorizedError('Invalid email or password', AUTH_ERROR_CODES.INVALID_CREDENTIALS);
     }
     return {
       user: toUserResponse(user),

@@ -1,9 +1,9 @@
+import { USER_ERROR_CODES } from '@habit-tracker/core/error-codes';
 import { eq } from 'drizzle-orm';
 
 import type { Db } from '../../db/client.ts';
 import { isUniqueViolation } from '../../db/errors.ts';
 import { ConflictError } from '../../shared/errors.ts';
-import { UsersErrorCode } from './users.errors.ts';
 import type { UsersRepository } from './users.repository.ts';
 import { usersTable } from './users.table.ts';
 import type { User } from './users.types.ts';
@@ -39,7 +39,7 @@ export class PostgresUsersRepository implements UsersRepository {
       if (isUniqueViolation(err)) {
         throw new ConflictError(
           'User with this email already exists',
-          UsersErrorCode.EMAIL_TAKEN,
+          USER_ERROR_CODES.EMAIL_TAKEN,
         );
       }
       throw err;

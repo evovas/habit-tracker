@@ -1,3 +1,4 @@
+import { API_ERROR_CODES } from '@habit-tracker/core/error-codes';
 import type { FastifyError, FastifyPluginAsync } from 'fastify';
 import fp from 'fastify-plugin';
 
@@ -16,7 +17,7 @@ const errorHandler: FastifyPluginAsync = async (fastify) => {
       request.log.info({ err: error }, 'Request validation failed');
 
       const body: ErrorResponse = {
-        code: 'VALIDATION_ERROR',
+        code: API_ERROR_CODES.VALIDATION_ERROR,
         message: 'Request validation failed',
         details: error.validation.map((issue) => ({
           path: `${error.validationContext}${issue.instancePath}`,
@@ -43,7 +44,7 @@ const errorHandler: FastifyPluginAsync = async (fastify) => {
       request.log.info({ err: error }, 'Client error');
 
       const body: ErrorResponse = {
-        code: 'BAD_REQUEST',
+        code: API_ERROR_CODES.BAD_REQUEST,
         message: error.message,
       };
       return reply.code(statusCode).send(body);
@@ -53,7 +54,7 @@ const errorHandler: FastifyPluginAsync = async (fastify) => {
     request.log.error({ err: error }, 'Unhandled error');
 
     const unhandledErrorBody: ErrorResponse = {
-      code: 'INTERNAL_ERROR',
+      code: API_ERROR_CODES.INTERNAL_ERROR,
       message: 'Internal Server Error',
     };
     return reply.code(500).send(unhandledErrorBody);
@@ -61,7 +62,7 @@ const errorHandler: FastifyPluginAsync = async (fastify) => {
 
   fastify.setNotFoundHandler((request, reply) => {
     const body: ErrorResponse = {
-      code: 'ROUTE_NOT_FOUND',
+      code: API_ERROR_CODES.ROUTE_NOT_FOUND,
       message: `Route ${request.method} ${request.url} not found`,
     };
     return reply.code(404).send(body);
