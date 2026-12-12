@@ -6,7 +6,8 @@ export enum Route {
   HABITS = '/habits',
   HABIT_DETAILS = '/habits/:habitId',
   SETTINGS = '/settings',
-  AUTH = '/auth',
+  LOGIN = '/login',
+  REGISTER = '/register',
 }
 
 export const routeUrl = {

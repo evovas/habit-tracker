@@ -2,11 +2,9 @@ import type { IconSvgObject } from '@hugeicons/core-free-icons/types';
 import { NavLink } from 'react-router';
 
 import { Route } from '@/shared/config';
-import { HugeIcon, sidebarIcons } from '@/shared/ui';
+import { HugeIcon, logo, logoTablet, sidebarIcons } from '@/shared/ui';
 
 import s from './AppSidebar.module.scss';
-import logo from './logo.svg';
-import logoTablet from './logo-tablet.svg';
 
 interface AppSidebarProps {
   onNavigate: () => void;

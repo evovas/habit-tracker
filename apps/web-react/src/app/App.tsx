@@ -16,10 +16,12 @@ const router = createBrowserRouter(routes);
 
 setUnauthorizedHandler(() => {
   queryClient.setQueryData(userQueryOptions.profile().queryKey, null);
-  if (matchPath(router.state.location.pathname, Route.AUTH)) {
+  const isAuthPage = [Route.LOGIN, Route.REGISTER]
+    .some((route) => matchPath(route, router.state.location.pathname));
+  if (isAuthPage) {
     return;
   }
-  void router.navigate(Route.AUTH, { replace: true });
+  void router.navigate(Route.LOGIN, { replace: true });
 });
 
 const App = () => (

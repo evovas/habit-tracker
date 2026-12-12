@@ -5,6 +5,7 @@ import type { AppError } from './error-handler.ts';
 import {
   ApiError,
   getUserErrorMessage,
+  isUnauthorized,
   ResponseValidationError,
 } from './error-handler.ts';
 
@@ -31,15 +32,11 @@ const globalErrorHandler = (
   );
 };
 
-// oxlint-disable-next-line no-empty-function
 let unauthorizedHandler: (() => void) | null = null;
 
 export const setUnauthorizedHandler = (handler: () => void) => {
   unauthorizedHandler = handler;
 };
-
-const isUnauthorized = (error: AppError) =>
-  error instanceof ApiError && error.code === 'UNAUTHORIZED';
 
 const MAX_RETRIES = 2;
 export const queryClient = new QueryClient({

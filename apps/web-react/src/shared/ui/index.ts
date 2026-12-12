@@ -10,3 +10,8 @@ export { UIQueryError } from './UIQueryError.tsx';
 export { UITextInput } from './UITextInput.tsx';
 export { UIVariantSelector } from './UIVariantSelector.tsx';
 export { UIWeekDaySelector } from './UIWeekDaySelector.tsx';
+
+const logo = (await import('./logo.svg')).default;
+const logoTablet = (await import('./logo-tablet.svg')).default;
+
+export { logo, logoTablet };

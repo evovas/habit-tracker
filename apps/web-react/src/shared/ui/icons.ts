@@ -1,12 +1,14 @@
 import {
   Add01Icon,
   Alert01Icon,
+  AtIcon,
   CalendarCheckIcon,
   CalendarCheckOut02Icon,
   Cancel01Icon,
   ChartAnalysisIcon,
   CheckListIcon,
   Delete02Icon,
+  LockPasswordIcon,
   Menu01Icon,
   Pen01Icon,
   ReloadIcon,
@@ -35,6 +37,8 @@ export const icons = {
   alert: Alert01Icon,
   retry: ReloadIcon,
   sad: Sad01Icon,
+  email: AtIcon,
+  password: LockPasswordIcon,
 } as const;
 
 export type IconName = keyof typeof icons;

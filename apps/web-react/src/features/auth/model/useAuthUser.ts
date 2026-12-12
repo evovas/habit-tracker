@@ -3,13 +3,14 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import type { User } from '@/entities/user';
 import { userQueryOptions } from '@/entities/user';
+import { assertNever } from '@/shared/lib';
 
 import { authApi } from '../api/auth.api.ts';
-import type { AuthForm } from './auth-form.types.ts';
+import type { AuthFormSchema } from './auth-form.types.ts';
 
 interface AuthUserVariables {
   type: AuthType;
-  data: AuthForm;
+  data: AuthFormSchema;
 }
 
 interface UseAuthUserResult {
@@ -44,7 +45,7 @@ export const useAuthUser = (): UseAuthUserResult => {
         case AuthType.REGISTER:
           return authApi.register(data);
         default:
-          throw new Error('Invalid auth type');
+          return assertNever(type);
       }
     },
     onSuccess: (user) => {

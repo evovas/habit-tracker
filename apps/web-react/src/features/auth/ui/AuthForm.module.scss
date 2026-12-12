@@ -1,0 +1,69 @@
+@use "@habit-tracker/styles/typography" as typo;
+
+.title {
+  margin: 0;
+
+  @include typo.heading-xl-regular;
+}
+
+.paragraph {
+  margin: 0;
+  margin-top: 10px;
+  color: var(--content-accent-color);
+
+  @include typo.body-l-paragraph;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 60px;
+}
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.error-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  margin-top: 8px;
+
+  color: var(--warning-color);
+
+  @include typo.body-xs-regular;
+}
+
+.error-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.submit-button {
+  margin-top: 60px;
+}
+
+.tnc + .submit-button {
+  margin-top: 0;
+}
+
+.tnc,
+.footnote {
+  margin: 24px 0;
+  color: var(--content-accent-color);
+
+  @include typo.body-s-regular;
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.footnote {
+  text-align: center;
+}

@@ -181,6 +181,7 @@ export const PageToday = () => {
             Array.from({ length: 3 }, (_, index) => (
               <UICard
                 key={index}
+                containerClassName={s.checkinWrapper}
                 className={s.checkin}
                 as="span"
                 shadowOnHover={false}

@@ -9,7 +9,7 @@ import s from './UITextInput.module.scss';
 
 interface UITextInputProps
   extends Omit<ComponentProps<'input'>, 'type' | 'onChange' | 'value'> {
-  type?: 'text' | 'number';
+  type?: 'text' | 'number' | 'password' | 'email';
   icon?: IconName;
   label: string;
   value: string;
@@ -42,8 +42,8 @@ export const UITextInput = ({
             </span>
           )}
         <input
-          type="text"
-          inputMode={type === 'number' ? 'numeric' : 'text'}
+          type={type === 'number' ? 'text' : type}
+          inputMode={type === 'number' ? 'numeric' : undefined}
           pattern={type === 'number' ? '[0-9]*' : undefined}
           className={s.input}
           aria-invalid={Boolean(errors?.length)}

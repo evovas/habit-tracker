@@ -1,0 +1,28 @@
+@use "@habit-tracker/styles/typography" as typo;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  height: 100%;
+  padding: 16px;
+}
+
+.alert {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+
+  padding: 16px;
+
+  color: var(--warning-color);
+}
+
+.message {
+  margin: 0;
+
+  @include typo.body-m-regular;
+}

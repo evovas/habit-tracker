@@ -4,6 +4,7 @@ export {
   ApiError,
   AppError,
   getUserErrorMessage,
+  isUnauthorized,
   NetworkError,
   parseError,
   ResponseValidationError,

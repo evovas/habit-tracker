@@ -105,6 +105,9 @@ export const getUserErrorMessage = (
   return defaultErrorMessages.UNKNOWN;
 };
 
+export const isUnauthorized = (error: AppError) =>
+  error instanceof ApiError && error.code === 'UNAUTHORIZED';
+
 export const parseError = (
   error: unknown,
 ): AppError => {
