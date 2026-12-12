@@ -1,0 +1,50 @@
+{
+  "name": "@habit-tracker/core",
+  "version": "1.0.0",
+  "license": "0BSD",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./api": "./src/api/index.ts",
+    "./checkin": "./src/checkin/index.ts",
+    "./error-codes": "./src/error-codes/index.ts",
+    "./habit": "./src/habit/index.ts",
+    "./lib": "./src/lib/index.ts",
+    "./lib/date": "./src/lib/date/index.ts",
+    "./messages": "./src/messages/index.ts",
+    "./progress": "./src/progress/index.ts",
+    "./user": "./src/user/index.ts"
+  },
+  "scripts": {
+    "type-check": "tsc -b",
+    "oxlint": "oxlint",
+    "oxlint:fix": "oxlint --fix",
+    "eslint": "eslint . --max-warnings 0",
+    "eslint:fix": "eslint . --fix",
+    "lint": "run-p --continue-on-error oxlint eslint",
+    "lint:fix": "run-s oxlint:fix eslint:fix"
+  },
+  "peerDependencies": {
+    "dayjs": "catalog:",
+    "zod": "catalog:",
+    "zod-validation-error": "catalog:"
+  },
+  "devDependencies": {
+    "@eslint/js": "catalog:tooling",
+    "@habit-tracker/lint-config": "workspace:*",
+    "@stylistic/eslint-plugin": "catalog:tooling",
+    "@types/node": "catalog:tooling",
+    "dayjs": "catalog:",
+    "eslint": "catalog:tooling",
+    "eslint-plugin-oxlint": "catalog:tooling",
+    "globals": "catalog:tooling",
+    "jiti": "catalog:tooling",
+    "npm-run-all2": "catalog:tooling",
+    "oxlint": "catalog:tooling",
+    "oxlint-tsgolint": "catalog:tooling",
+    "typescript": "catalog:tooling",
+    "typescript-eslint": "catalog:tooling",
+    "zod": "catalog:",
+    "zod-validation-error": "catalog:"
+  }
+}
