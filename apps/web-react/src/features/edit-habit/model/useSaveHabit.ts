@@ -1,7 +1,7 @@
+import type { Habit, HabitDraft } from '@habit-tracker/core/habit';
 import type { DefaultError } from '@tanstack/react-query';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import type { Habit, HabitDraft } from '@/entities/habit';
 import { habitApi, habitQueryOptions } from '@/entities/habit';
 
 import { HABIT_FORM_MUTATION_KEYS } from './habit-form.mutation-keys.ts';

@@ -1,6 +1,6 @@
+import type { Habit } from '@habit-tracker/core/habit';
 import { useState } from 'react';
 
-import type { Habit } from '@/entities/habit';
 import { UIButton, UIConfirmationModal } from '@/shared/ui';
 
 import { useDeleteHabit } from '../model/useDeleteHabit.ts';

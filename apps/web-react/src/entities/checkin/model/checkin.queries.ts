@@ -1,7 +1,7 @@
+import { checkinErrorMessages } from '@habit-tracker/core/messages';
 import { queryOptions } from '@tanstack/react-query';
 
 import { checkinApi } from '../api/checkin.api.ts';
-import { checkinErrorMessageVocabulary } from './checkin.errors.ts';
 
 export const CHECKIN_QUERY_KEYS = {
   root: ['checkin'] as const,
@@ -13,7 +13,7 @@ export const CHECKIN_QUERY_KEYS = {
 };
 
 const meta = {
-  errorMessages: checkinErrorMessageVocabulary,
+  errorMessages: checkinErrorMessages,
 };
 
 export const checkinQueryOptions = {

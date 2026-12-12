@@ -1,4 +1,4 @@
-import { getWeekDayShortName } from '@/shared/lib/date';
+import { getWeekDayShortName } from '@habit-tracker/core/messages';
 
 const isArraysEqual = (a: number[], b: number[]) =>
   a.length === b.length && a.every((val, index) => val === b[index]);

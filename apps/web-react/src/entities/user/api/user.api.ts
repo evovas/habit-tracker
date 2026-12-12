@@ -1,8 +1,8 @@
-import { apiClient } from '@/shared/api';
-import { validateData } from '@/shared/model';
+import { validateData } from '@habit-tracker/core/api';
+import type { User } from '@habit-tracker/core/user';
+import { zUser } from '@habit-tracker/core/user';
 
-import type { User } from '../model/user.types.ts';
-import { zUser } from '../model/user.validator.ts';
+import { apiClient } from '@/shared/api';
 
 const AUTH_API_PATH = '/auth';
 

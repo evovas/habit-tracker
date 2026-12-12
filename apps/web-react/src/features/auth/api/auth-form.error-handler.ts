@@ -1,6 +1,7 @@
+import { authErrorMessages } from '@habit-tracker/core/messages';
+
 import { createFormErrorParser } from '@/shared/lib';
 
-import { authErrorMessageVocabulary } from '../model/auth.errors.ts';
 import type { AuthFormSchema } from '../model/auth-form.types.ts';
 
 export const parseAuthFormError
@@ -13,5 +14,5 @@ export const parseAuthFormError
     fieldByCode: {
       USERS_EMAIL_TAKEN: 'email',
     },
-    errorMessages: authErrorMessageVocabulary,
+    errorMessages: authErrorMessages,
   });

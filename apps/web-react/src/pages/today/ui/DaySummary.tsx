@@ -1,7 +1,7 @@
+import { pluralize } from '@habit-tracker/core/lib';
 import { clsx } from 'clsx';
 import Skeleton from 'react-loading-skeleton';
 
-import { pluralize } from '@/shared/lib';
 import { HugeIcon, icons, UICard } from '@/shared/ui';
 
 import s from './DaySummary.module.scss';

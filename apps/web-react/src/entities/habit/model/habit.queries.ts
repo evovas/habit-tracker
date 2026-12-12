@@ -1,8 +1,8 @@
+import type { Habit } from '@habit-tracker/core/habit';
+import { habitErrorMessages } from '@habit-tracker/core/messages';
 import { queryOptions } from '@tanstack/react-query';
 
 import { habitApi } from '../api/habit.api.ts';
-import { habitErrorMessageVocabulary } from './habit.errors.ts';
-import type { Habit } from './habit.types.ts';
 
 export const HABIT_QUERY_KEYS = {
   root: ['habit'] as const,
@@ -11,7 +11,7 @@ export const HABIT_QUERY_KEYS = {
 };
 
 const meta = {
-  errorMessages: habitErrorMessageVocabulary,
+  errorMessages: habitErrorMessages,
 };
 
 export const habitQueryOptions = {

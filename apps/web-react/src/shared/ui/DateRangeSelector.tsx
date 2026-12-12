@@ -1,4 +1,6 @@
-import { dayjs, formatWeekPeriod, getISOEndOfMonth, offsetDate } from '../lib/date';
+import { dayjs, getISOEndOfMonth, offsetDate } from '@habit-tracker/core/lib/date';
+import { formatWeekPeriod } from '@habit-tracker/core/messages';
+
 import s from './DateRangeSelector.module.scss';
 
 interface DateRangeSelectorProps {

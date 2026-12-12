@@ -1,5 +1,5 @@
-import type { ApiError, ApiErrorDetail } from '../api';
-import { getUserErrorMessage } from '../api';
+import type { ApiError, ApiErrorDetail } from '@habit-tracker/core/api';
+import { getUserErrorMessage } from '@habit-tracker/core/api';
 
 export type FormErrors<Field extends string>
   = Partial<Record<Field | 'body', string[]>>;

@@ -1,7 +1,7 @@
+import type { AppError } from '@habit-tracker/core/api';
+import { getUserErrorMessage } from '@habit-tracker/core/api';
 import { clsx } from 'clsx';
 
-import type { AppError } from '../api/error-handler.ts';
-import { getUserErrorMessage } from '../api/error-handler.ts';
 import { HugeIcon } from '../ui/HugeIcon.tsx';
 import { icons } from '../ui/icons.ts';
 import s from './UIQueryError.module.scss';

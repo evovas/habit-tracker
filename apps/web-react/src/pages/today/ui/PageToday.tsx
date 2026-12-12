@@ -1,29 +1,30 @@
+import type { CheckinEntry } from '@habit-tracker/core/checkin';
+import { checkIsExistsCheckin } from '@habit-tracker/core/checkin';
+import type { Habit } from '@habit-tracker/core/habit';
+import { filterHabitsForDate } from '@habit-tracker/core/habit';
+import {
+  dayjs,
+  formatToISODate,
+  getISOStartOfWeek,
+  offsetDate,
+} from '@habit-tracker/core/lib/date';
+import { checkinErrorMessages, habitErrorMessages } from '@habit-tracker/core/messages';
+import { getStatusForHabits } from '@habit-tracker/core/progress';
 import { useQuery } from '@tanstack/react-query';
 import { clsx } from 'clsx';
 import { useState } from 'react';
 import Skeleton from 'react-loading-skeleton';
 
-import type { CheckinEntry } from '@/entities/checkin';
 import {
-  checkinErrorMessageVocabulary,
   checkinQueryOptions,
-  checkIsExistsCheckin,
 } from '@/entities/checkin';
-import type { Habit } from '@/entities/habit';
 import {
-  habitErrorMessageVocabulary,
   HabitItem,
   HabitItemSkeleton,
   habitQueryOptions,
 } from '@/entities/habit';
 import { HabitFormModal } from '@/features/edit-habit';
 import { SingleCheckin } from '@/features/toggle-checkin';
-import {
-  dayjs,
-  formatToISODate,
-  getISOStartOfWeek,
-  offsetDate,
-} from '@/shared/lib/date';
 import {
   DateRangeSelector,
   HugeIcon,
@@ -32,8 +33,6 @@ import {
   UIQueryError,
 } from '@/shared/ui';
 
-import { filterHabitsForDate } from '../model/filter-habits.ts';
-import { getStatusForHabits } from '../model/get-habits-status.ts';
 import { DaySelector } from './DaySelector.tsx';
 import { DaySummary } from './DaySummary.tsx';
 import s from './PageToday.module.scss';
@@ -170,7 +169,7 @@ export const PageToday = () => {
             <div className={s.checkinsError}>
               <UIQueryError
                 error={checkinsError}
-                vocabulary={checkinErrorMessageVocabulary}
+                vocabulary={checkinErrorMessages}
                 onRetryAction={refetch}
               />
             </div>
@@ -200,7 +199,7 @@ export const PageToday = () => {
             <div className={s.habitsError}>
               <UIQueryError
                 error={habitsError}
-                vocabulary={habitErrorMessageVocabulary}
+                vocabulary={habitErrorMessages}
                 onRetryAction={refetch}
                 variant="column"
               />

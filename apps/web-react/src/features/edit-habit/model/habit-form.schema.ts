@@ -1,6 +1,5 @@
+import { withHabitRules, zHabitDraft } from '@habit-tracker/core/habit';
 import { z } from 'zod';
-
-import { withHabitRules, zHabitDraft } from '@/entities/habit';
 
 const zNumberField = (requiredMessage: string) =>
   z

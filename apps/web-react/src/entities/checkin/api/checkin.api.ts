@@ -1,7 +1,7 @@
-import { apiClient } from '@/shared/api';
-import { validateData } from '@/shared/model';
+import { validateData } from '@habit-tracker/core/api';
+import { zCheckinEntries, zCheckinEntry } from '@habit-tracker/core/checkin';
 
-import { zCheckinEntries, zCheckinEntry } from '../model/checkin.validator.ts';
+import { apiClient } from '@/shared/api';
 
 const HABIT_API_PATH = '/habits';
 const CHECKIN_API_PATH = '/checkins';

@@ -1,18 +1,19 @@
+import { checkIsExistsCheckin } from '@habit-tracker/core/checkin';
+import { checkIsActiveDay } from '@habit-tracker/core/habit';
+import { offsetDate } from '@habit-tracker/core/lib/date';
+import { checkinErrorMessages, habitErrorMessages, WEEK_DAYS } from '@habit-tracker/core/messages';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { clsx } from 'clsx';
 import { useEffect } from 'react';
 import Skeleton from 'react-loading-skeleton';
 
-import { checkinErrorMessageVocabulary, checkinQueryOptions, checkIsExistsCheckin } from '@/entities/checkin';
+import { checkinQueryOptions } from '@/entities/checkin';
 import {
-  checkIsActiveDay,
-  habitErrorMessageVocabulary,
   HabitItem,
   HabitItemSkeleton,
   habitQueryOptions,
 } from '@/entities/habit';
 import { SingleCheckin } from '@/features/toggle-checkin';
-import { offsetDate, WEEK_DAYS } from '@/shared/lib/date';
 import { UIQueryError } from '@/shared/ui';
 
 import s from './WeekHabits.module.scss';
@@ -86,13 +87,13 @@ export const WeekHabits = ({
     if (isErrorHabits) {
       return {
         error: habitsError,
-        vocabulary: habitErrorMessageVocabulary,
+        vocabulary: habitErrorMessages,
       };
     }
     if (isErrorCheckins) {
       return {
         error: checkinsError,
-        vocabulary: checkinErrorMessageVocabulary,
+        vocabulary: checkinErrorMessages,
       };
     }
     return null;

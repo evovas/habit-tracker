@@ -1,10 +1,10 @@
+import { ApiError } from '@habit-tracker/core/api';
+import type { Habit } from '@habit-tracker/core/habit';
 import type { SubmitEvent } from 'react';
 import { useState } from 'react';
 import type { ZodError, ZodSafeParseResult } from 'zod';
 import { z } from 'zod';
 
-import type { Habit } from '@/entities/habit';
-import { ApiError } from '@/shared/api';
 import {
   UIButton,
   UITextInput,

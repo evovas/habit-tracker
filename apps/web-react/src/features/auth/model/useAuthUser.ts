@@ -1,9 +1,9 @@
+import { assertNever } from '@habit-tracker/core/lib';
+import type { User } from '@habit-tracker/core/user';
 import type { DefaultError } from '@tanstack/react-query';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import type { User } from '@/entities/user';
 import { userQueryOptions } from '@/entities/user';
-import { assertNever } from '@/shared/lib';
 
 import { authApi } from '../api/auth.api.ts';
 import type { AuthFormSchema } from './auth-form.types.ts';

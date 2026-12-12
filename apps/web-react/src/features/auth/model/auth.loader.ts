@@ -1,7 +1,8 @@
+import { AppError, isUnauthorized } from '@habit-tracker/core/api';
 import { replace } from 'react-router';
 
 import { userQueryOptions } from '@/entities/user';
-import { AppError, isUnauthorized, queryClient } from '@/shared/api';
+import { queryClient } from '@/shared/api';
 import { Route } from '@/shared/config';
 
 const getProfileSafe = async () => {

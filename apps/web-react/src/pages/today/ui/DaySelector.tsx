@@ -1,11 +1,11 @@
+import type { CheckinEntry } from '@habit-tracker/core/checkin';
+import type { Habit } from '@habit-tracker/core/habit';
+import { dayjs } from '@habit-tracker/core/lib/date';
+import { getWeekDayData } from '@habit-tracker/core/progress';
 import { clsx } from 'clsx';
 
-import type { CheckinEntry } from '@/entities/checkin';
-import type { Habit } from '@/entities/habit';
-import { dayjs } from '@/shared/lib/date';
 import { UICard } from '@/shared/ui';
 
-import { getWeekDayData } from '../model/get-week-data.ts';
 import s from './DaySelector.module.scss';
 
 interface DaySelectorProps {

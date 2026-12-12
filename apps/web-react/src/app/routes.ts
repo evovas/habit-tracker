@@ -1,3 +1,4 @@
+import { getGreeting } from '@habit-tracker/core/messages';
 import type { RouteObject } from 'react-router';
 import { replace } from 'react-router';
 
@@ -9,7 +10,6 @@ import { PageSettings } from '@/pages/settings';
 import { PageToday } from '@/pages/today';
 import { PageWeek } from '@/pages/week';
 import { Route } from '@/shared/config';
-import { getGreeting } from '@/shared/lib/date';
 
 import { AppErrorBoundary } from './AppErrorBoundary.tsx';
 import { AppLayout } from './layout/AppLayout.tsx';

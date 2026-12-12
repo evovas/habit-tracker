@@ -1,6 +1,6 @@
+import { dayjs } from '@habit-tracker/core/lib/date';
 import { Outlet } from 'react-router';
 
-import { dayjs } from '@/shared/lib/date';
 import { logo } from '@/shared/ui';
 
 import illustration from './auth-illustration.svg';

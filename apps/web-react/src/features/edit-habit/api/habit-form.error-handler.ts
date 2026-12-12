@@ -1,4 +1,5 @@
-import { habitErrorMessageVocabulary } from '@/entities/habit';
+import { habitErrorMessages } from '@habit-tracker/core/messages';
+
 import { createFormErrorParser } from '@/shared/lib';
 
 import type { HabitFormInput } from '../model/habit-form.types.ts';
@@ -17,5 +18,5 @@ export const parseHabitFormError
       HABIT_DAYS_EMPTY: 'activeDays',
       HABIT_DAYS_NOT_UNIQUE: 'activeDays',
     },
-    errorMessages: habitErrorMessageVocabulary,
+    errorMessages: habitErrorMessages,
   });

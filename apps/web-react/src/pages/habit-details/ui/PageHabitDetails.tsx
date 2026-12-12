@@ -1,12 +1,13 @@
+import type { AppError } from '@habit-tracker/core/api';
+import { ApiError } from '@habit-tracker/core/api';
+import { habitErrorMessages } from '@habit-tracker/core/messages';
 import { useMediaQuery } from '@reactuses/core';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useLoaderData, useNavigate } from 'react-router';
 
-import { habitErrorMessageVocabulary, HabitItem, HabitItemSkeleton, habitQueryOptions } from '@/entities/habit';
+import { HabitItem, HabitItemSkeleton, habitQueryOptions } from '@/entities/habit';
 import { HabitFormModal } from '@/features/edit-habit';
-import type { AppError } from '@/shared/api';
-import { ApiError } from '@/shared/api';
 import { Route } from '@/shared/config';
 import { UIButton, UIQueryError } from '@/shared/ui';
 import { TABLET_WIDTH } from '@/shared/ui/styles';
@@ -61,7 +62,7 @@ export const PageHabitDetails = () => {
           <div className={s.errorWrapper}>
             <UIQueryError
               error={habitError}
-              vocabulary={habitErrorMessageVocabulary}
+              vocabulary={habitErrorMessages}
               actionRetryButton={errorOptions.actionRetryButton}
               onRetryAction={errorOptions.onRetryAction}
               variant="column"

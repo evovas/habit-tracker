@@ -1,6 +1,6 @@
+import type { Habit } from '@habit-tracker/core/habit';
 import { useIsMutating } from '@tanstack/react-query';
 
-import type { Habit } from '@/entities/habit';
 import { UIModal } from '@/shared/ui';
 
 import { HABIT_FORM_MUTATION_KEYS } from '../model/habit-form.mutation-keys.ts';

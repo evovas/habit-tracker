@@ -1,6 +1,7 @@
-import { zUser } from '@/entities/user';
+import { validateData } from '@habit-tracker/core/api';
+import { zUser } from '@habit-tracker/core/user';
+
 import { apiClient } from '@/shared/api';
-import { validateData } from '@/shared/model';
 
 import type { AuthFormSchema } from '../model/auth-form.types.ts';
 

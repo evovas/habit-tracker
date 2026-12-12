@@ -1,11 +1,12 @@
+import { ApiError, getUserErrorMessage } from '@habit-tracker/core/api';
+import type { CheckinEntry } from '@habit-tracker/core/checkin';
+import type { Habit } from '@habit-tracker/core/habit';
+import { checkinErrorMessages } from '@habit-tracker/core/messages';
 import type { DefaultError } from '@tanstack/react-query';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-hot-toast';
 
-import type { CheckinEntry } from '@/entities/checkin';
-import { CHECKIN_QUERY_KEYS, checkinApi, checkinErrorMessageVocabulary } from '@/entities/checkin';
-import type { Habit } from '@/entities/habit';
-import { ApiError, getUserErrorMessage } from '@/shared/api';
+import { CHECKIN_QUERY_KEYS, checkinApi } from '@/entities/checkin';
 
 interface ToggleCheckinVariables {
   state: boolean;
@@ -97,7 +98,7 @@ export const useToggleCheckin = (habitId: Habit['id'], date: string): UseToggleC
           || err.code === 'CHECKIN_ALREADY_EXISTS') {
           return;
         }
-        toast.error(getUserErrorMessage(checkinErrorMessageVocabulary, err));
+        toast.error(getUserErrorMessage(checkinErrorMessages, err));
       }
       applyCheckinCaches(!state);
     },

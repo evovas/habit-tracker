@@ -1,13 +1,12 @@
-import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
-import { toast } from 'react-hot-toast';
-
-import type { AppError } from './error-handler.ts';
+import type { AppError } from '@habit-tracker/core/api';
 import {
   ApiError,
   getUserErrorMessage,
   isUnauthorized,
-  ResponseValidationError,
-} from './error-handler.ts';
+  ZodValidationError,
+} from '@habit-tracker/core/api';
+import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
+import { toast } from 'react-hot-toast';
 
 declare module '@tanstack/react-query' {
   interface Register {
@@ -44,7 +43,7 @@ export const queryClient = new QueryClient({
     queries: {
       staleTime: 60000,
       retry: (failureCount, error) => {
-        if (error instanceof ResponseValidationError) {
+        if (error instanceof ZodValidationError) {
           return false;
         }
         if (error instanceof ApiError && error.status < 500) {

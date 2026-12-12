@@ -22,6 +22,7 @@
     "check": "run-p --continue-on-error type-check steiger stylelint:fix lint:fix:js"
   },
   "dependencies": {
+    "@habit-tracker/core": "workspace:*",
     "@habit-tracker/styles": "workspace:*",
     "@hugeicons/core-free-icons": "catalog:",
     "@hugeicons/react": "^1.1.10",
@@ -71,7 +72,7 @@
     "sass": "catalog:tooling",
     "steiger": "^0.10.0",
     "stylelint": "catalog:tooling",
-    "typescript": "^7.0.2",
+    "typescript": "catalog:tooling",
     "typescript-eslint": "catalog:tooling",
     "vite": "catalog:tooling"
   }

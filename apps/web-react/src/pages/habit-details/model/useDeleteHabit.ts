@@ -1,11 +1,12 @@
+import { ApiError, getUserErrorMessage } from '@habit-tracker/core/api';
+import type { Habit } from '@habit-tracker/core/habit';
+import { habitErrorMessages } from '@habit-tracker/core/messages';
 import type { DefaultError } from '@tanstack/react-query';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-hot-toast';
 
 import { CHECKIN_QUERY_KEYS } from '@/entities/checkin';
-import type { Habit } from '@/entities/habit';
-import { HABIT_QUERY_KEYS, habitApi, habitErrorMessageVocabulary, habitQueryOptions } from '@/entities/habit';
-import { ApiError, getUserErrorMessage } from '@/shared/api';
+import { HABIT_QUERY_KEYS, habitApi, habitQueryOptions } from '@/entities/habit';
 
 interface DeleteHabitVariables {
   id: Habit['id'];
@@ -63,7 +64,7 @@ export const useDeleteHabit = (): UseDeleteHabitResult => {
     },
     onError: (error) => {
       if (error instanceof ApiError) {
-        toast.error(getUserErrorMessage(habitErrorMessageVocabulary, error));
+        toast.error(getUserErrorMessage(habitErrorMessages, error));
       }
     },
   });

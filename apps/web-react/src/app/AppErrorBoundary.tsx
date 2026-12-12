@@ -1,6 +1,6 @@
+import { AppError, getUserErrorMessage } from '@habit-tracker/core/api';
 import { useRevalidator, useRouteError } from 'react-router';
 
-import { AppError, getUserErrorMessage } from '@/shared/api';
 import { HugeIcon, icons, UIButton } from '@/shared/ui';
 
 import s from './AppErrorBoundary.module.scss';

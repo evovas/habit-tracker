@@ -1,9 +1,9 @@
+import type { Habit } from '@habit-tracker/core/habit';
 import { clsx } from 'clsx';
 import type { ReactNode } from 'react';
 
 import { IconifyIcon } from '@/shared/ui';
 
-import type { Habit } from '../model/habit.types.ts';
 import s from './HabitItem.module.scss';
 
 interface HabitItemProps {

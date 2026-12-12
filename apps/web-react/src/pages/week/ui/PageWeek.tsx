@@ -1,6 +1,6 @@
+import { dayjs, formatToISODate, getISOStartOfWeek } from '@habit-tracker/core/lib/date';
 import { useState } from 'react';
 
-import { dayjs, formatToISODate, getISOStartOfWeek } from '@/shared/lib/date';
 import { DateRangeSelector } from '@/shared/ui';
 
 import s from './PageWeek.module.scss';

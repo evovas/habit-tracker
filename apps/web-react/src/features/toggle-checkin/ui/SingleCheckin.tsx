@@ -1,7 +1,6 @@
+import type { Habit } from '@habit-tracker/core/habit';
 import { clsx } from 'clsx';
 import type { ReactNode } from 'react';
-
-import type { Habit } from '@/entities/habit';
 
 import { useToggleCheckin } from '../model/useToggleCheckin.ts';
 import s from './SingleCheckin.module.scss';

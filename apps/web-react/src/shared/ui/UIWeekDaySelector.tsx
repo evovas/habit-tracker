@@ -1,6 +1,6 @@
+import { WEEK_DAYS } from '@habit-tracker/core/messages';
 import { useId } from 'react';
 
-import { WEEK_DAYS } from '../lib/date';
 import s from './UIWeekDaySelector.module.scss';
 
 interface UIWeekDaySelectorProps {

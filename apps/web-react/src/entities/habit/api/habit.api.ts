@@ -1,8 +1,8 @@
-import { apiClient } from '@/shared/api';
-import { validateData } from '@/shared/model';
+import { validateData } from '@habit-tracker/core/api';
+import type { Habit, HabitDraft } from '@habit-tracker/core/habit';
+import { zHabit, zHabitList } from '@habit-tracker/core/habit';
 
-import type { Habit, HabitDraft } from '../model/habit.types.ts';
-import { zHabit, zHabitList } from '../model/habit.validator.ts';
+import { apiClient } from '@/shared/api';
 
 const HABIT_API_PATH = '/habits';
 

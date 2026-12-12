@@ -1,8 +1,9 @@
+import { habitErrorMessages } from '@habit-tracker/core/messages';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router';
 
-import { habitErrorMessageVocabulary, HabitItem, HabitItemSkeleton, habitQueryOptions } from '@/entities/habit';
+import { HabitItem, HabitItemSkeleton, habitQueryOptions } from '@/entities/habit';
 import { HabitFormModal } from '@/features/edit-habit';
 import { routeUrl } from '@/shared/config';
 import { UIButton, UICard, UIQueryError } from '@/shared/ui';
@@ -61,7 +62,7 @@ export const PageHabits = () => {
             <UIQueryError
               variant="column"
               error={habitsError}
-              vocabulary={habitErrorMessageVocabulary}
+              vocabulary={habitErrorMessages}
               onRetryAction={() => {
                 void refetchHabits();
               }}
