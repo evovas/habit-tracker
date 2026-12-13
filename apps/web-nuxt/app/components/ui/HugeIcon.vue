@@ -23,7 +23,3 @@ const {
   icon: IconSvgObject;
 }>();
 </script>
-
-<style scoped>
-
-</style>

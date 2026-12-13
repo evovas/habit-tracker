@@ -23,6 +23,7 @@
     "check": "run-p --continue-on-error type-check stylelint:fix lint:fix:js"
   },
   "dependencies": {
+    "@habit-tracker/core": "workspace:*",
     "@habit-tracker/styles": "workspace:*",
     "@hugeicons/core-free-icons": "catalog:",
     "@hugeicons/vue": "^1.0.9",
@@ -30,6 +31,8 @@
     "@nuxt/devtools": "4.3.0",
     "@nuxt/fonts": "1.2.2",
     "@nuxt/kit": "^4.7.1",
+    "@vee-validate/nuxt": "4.15.1",
+    "@vee-validate/zod": "^4.15.1",
     "@vueuse/nuxt": "15.1.0",
     "dayjs": "catalog:",
     "nuxt": "^4.7.1",

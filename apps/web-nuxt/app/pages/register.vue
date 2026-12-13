@@ -1,12 +1,10 @@
 <template>
-  <div>Auth</div>
+  <AuthForm type="register" />
 </template>
 
 <script setup lang="ts">
 definePageMeta({
-  layout: 'empty',
+  layout: 'auth',
+  auth: 'guest',
 });
 </script>
-
-<style scoped lang="scss">
-</style>

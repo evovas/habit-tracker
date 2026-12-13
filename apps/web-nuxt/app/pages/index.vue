@@ -22,6 +22,3 @@ definePageMeta({
   heading: () => getGreeting(),
 });
 </script>
-
-<style scoped>
-</style>

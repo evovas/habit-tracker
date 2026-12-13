@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/a11y',
     '@vueuse/nuxt/module',
+    '@vee-validate/nuxt',
   ],
   devtools: { enabled: true },
   app: {
@@ -22,9 +23,7 @@ export default defineNuxtConfig({
     '@habit-tracker/styles/scaffolding.css',
   ],
   runtimeConfig: {
-    public: {
-      apiUrl: z.string().default('http://localhost:3000'),
-    },
+    apiUrl: z.string().default('http://localhost:3000'),
   },
   devServer: {
     port: 5173,
@@ -58,6 +57,15 @@ export default defineNuxtConfig({
     defaults: {
       weights: [400, 500, 600, 700],
       styles: ['normal'],
+    },
+  },
+  veeValidate: {
+    autoImports: true,
+    componentNames: {
+      Form: 'VeeForm',
+      Field: 'VeeField',
+      FieldArray: 'VeeFieldArray',
+      ErrorMessage: 'VeeErrorMessage',
     },
   },
 });
