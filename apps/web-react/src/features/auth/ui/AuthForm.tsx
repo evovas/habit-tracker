@@ -1,7 +1,7 @@
 import { ApiError } from '@habit-tracker/core/api';
 import { assertNever } from '@habit-tracker/core/lib';
 import type { AuthFormSchema } from '@habit-tracker/core/user';
-import { zAuthForm } from '@habit-tracker/core/user';
+import { parseAuthFormError, zAuthForm } from '@habit-tracker/core/user';
 import type { SubmitEvent } from 'react';
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router';
@@ -11,7 +11,6 @@ import { z } from 'zod';
 import { Route } from '@/shared/config';
 import { UIButton, UITextInput } from '@/shared/ui';
 
-import { parseAuthFormError } from '../api/auth-form.error-handler.ts';
 import type { AuthFormErrorState } from '../model/auth-form.types.ts';
 import { AuthType, useAuthUser } from '../model/useAuthUser.ts';
 import s from './AuthForm.module.scss';

@@ -1,5 +1,6 @@
 import { ApiError } from '@habit-tracker/core/api';
-import type { Habit } from '@habit-tracker/core/habit';
+import type { Habit, HabitFormErrorState, HabitFormInput, HabitFormOutput } from '@habit-tracker/core/habit';
+import { parseHabitFormError, zHabitForm } from '@habit-tracker/core/habit';
 import type { SubmitEvent } from 'react';
 import { useState } from 'react';
 import type { ZodError, ZodSafeParseResult } from 'zod';
@@ -12,9 +13,6 @@ import {
   UIWeekDaySelector,
 } from '@/shared/ui';
 
-import { parseHabitFormError } from '../api/habit-form.error-handler.ts';
-import { zHabitForm } from '../model/habit-form.schema.ts';
-import type { HabitFormErrorState, HabitFormInput, HabitFormOutput } from '../model/habit-form.types.ts';
 import { useSaveHabit } from '../model/useSaveHabit.ts';
 import s from './HabitForm.module.scss';
 

@@ -1,5 +1,5 @@
-import type { ApiError, ApiErrorDetail } from '@habit-tracker/core/api';
-import { getUserErrorMessage } from '@habit-tracker/core/api';
+import type { ApiErrorDetail, AppError } from './error-handler.ts';
+import { ApiError, getUserErrorMessage } from './error-handler.ts';
 
 export type FormErrors<Field extends string>
   = Partial<Record<Field | 'body', string[]>>;
@@ -49,17 +49,20 @@ export const createFormErrorParser = <Field extends string>({
     return result;
   };
 
-  return (error: ApiError): FormErrors<Field> => {
-    if (error.code === 'VALIDATION_ERROR') {
-      const result = parseValidationDetails(error.details ?? []);
-      if (Object.keys(result).length > 0) {
-        return result;
+  return (error: AppError): FormErrors<Field> => {
+    if (error instanceof ApiError) {
+      if (error.code === 'VALIDATION_ERROR') {
+        const result = parseValidationDetails(error.details ?? []);
+        if (Object.keys(result).length > 0) {
+          return result;
+        }
+        return single('body', validationMessages.body);
       }
-      return single('body', validationMessages.body);
+      return single(
+        fieldByCode[error.code] ?? 'body',
+        getUserErrorMessage(errorMessages, error),
+      );
     }
-    return single(
-      fieldByCode[error.code] ?? 'body',
-      getUserErrorMessage(errorMessages, error),
-    );
+    return single('body', getUserErrorMessage(errorMessages, error));
   };
 };

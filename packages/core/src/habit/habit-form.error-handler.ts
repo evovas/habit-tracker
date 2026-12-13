@@ -1,8 +1,6 @@
-import { habitErrorMessages } from '@habit-tracker/core/messages';
-
-import { createFormErrorParser } from '@/shared/lib';
-
-import type { HabitFormInput } from '../model/habit-form.types.ts';
+import { createFormErrorParser } from '../api/parse-form-error.ts';
+import { habitErrorMessages } from '../messages/habit.errors.ts';
+import type { HabitFormInput } from './habit-form.types.ts';
 
 export const parseHabitFormError
   = createFormErrorParser<keyof HabitFormInput>({
