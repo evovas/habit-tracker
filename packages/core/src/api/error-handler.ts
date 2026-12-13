@@ -109,33 +109,43 @@ export type TransportErrorInfo =
   | { kind: 'network' }
   | { kind: 'response'; status: number; data: unknown };
 
-export const createErrorParser = <TransportError>(
-  isTransportError: (error: unknown) => error is TransportError,
-  getErrorInfo: (error: TransportError) => TransportErrorInfo,
-) => (error: unknown): AppError => {
+export const ensureAppError = (error: unknown): AppError => {
   if (error instanceof AppError) {
     return error;
   }
-  if (!isTransportError(error)) {
-    return new UnexpectedError(error);
-  }
-  const info = getErrorInfo(error);
+  return new UnexpectedError(error);
+};
+
+export const toAppError = (
+  info: TransportErrorInfo,
+  cause: unknown,
+): AppError => {
   if (info.kind === 'network') {
-    return new NetworkError(error);
+    return new NetworkError(cause);
   }
   const body = zApiError.safeParse(info.data);
   if (!body.success) {
-    return new UnexpectedError(error);
+    return new UnexpectedError(cause);
   }
   return new ApiError(
     info.status,
     body.data.code,
     body.data.message,
-    error,
+    cause,
     body.data.details,
   );
 };
 
-export const isUnauthorized = (error: AppError) =>
+export const createErrorParser = <TransportError>(
+  isTransportError: (error: unknown) => error is TransportError,
+  getErrorInfo: (error: TransportError) => TransportErrorInfo,
+) => (error: unknown): AppError => {
+  if (!isTransportError(error)) {
+    return ensureAppError(error);
+  }
+  return toAppError(getErrorInfo(error), error);
+};
+
+export const isUnauthorized = (error: unknown): boolean =>
   error instanceof ApiError
   && error.code === API_ERROR_CODES.UNAUTHORIZED;

@@ -1,4 +1,4 @@
-import { AppError, isUnauthorized } from '@habit-tracker/core/api';
+import { isUnauthorized } from '@habit-tracker/core/api';
 import { replace } from 'react-router';
 
 import { userQueryOptions } from '@/entities/user';
@@ -10,7 +10,7 @@ const getProfileSafe = async () => {
     return await queryClient.query(userQueryOptions.profile());
   } catch (error) {
     // 401 is also handled by the global unauthorizedHandler
-    if (error instanceof AppError && isUnauthorized(error)) {
+    if (isUnauthorized(error)) {
       return null;
     }
     throw error;
