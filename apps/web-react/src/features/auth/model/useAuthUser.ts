@@ -1,12 +1,11 @@
 import { assertNever } from '@habit-tracker/core/lib';
-import type { User } from '@habit-tracker/core/user';
+import type { AuthFormSchema, User } from '@habit-tracker/core/user';
 import type { DefaultError } from '@tanstack/react-query';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { userQueryOptions } from '@/entities/user';
 
 import { authApi } from '../api/auth.api.ts';
-import type { AuthFormSchema } from './auth-form.types.ts';
 
 interface AuthUserVariables {
   type: AuthType;

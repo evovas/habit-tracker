@@ -1,8 +1,7 @@
 import { authErrorMessages } from '@habit-tracker/core/messages';
+import type { AuthFormSchema } from '@habit-tracker/core/user';
 
 import { createFormErrorParser } from '@/shared/lib';
-
-import type { AuthFormSchema } from '../model/auth-form.types.ts';
 
 export const parseAuthFormError
   = createFormErrorParser<keyof AuthFormSchema>({

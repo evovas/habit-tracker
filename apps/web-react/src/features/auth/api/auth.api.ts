@@ -1,9 +1,8 @@
 import { validateData } from '@habit-tracker/core/api';
+import type { AuthFormSchema } from '@habit-tracker/core/user';
 import { zUser } from '@habit-tracker/core/user';
 
 import { apiClient } from '@/shared/api';
-
-import type { AuthFormSchema } from '../model/auth-form.types.ts';
 
 const AUTH_API_PATH = '/auth';
 
