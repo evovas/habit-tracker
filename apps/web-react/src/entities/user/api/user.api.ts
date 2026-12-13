@@ -9,6 +9,6 @@ const AUTH_API_PATH = '/auth';
 export const userApi = {
   getProfile: async (): Promise<User | null> => validateData(
     zUser,
-    await apiClient.get(`${AUTH_API_PATH}/me`),
+    (await apiClient.get(`${AUTH_API_PATH}/me`)).data,
   ),
 };

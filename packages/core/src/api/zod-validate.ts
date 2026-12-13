@@ -9,33 +9,33 @@ z.config({
 
 export function validateData<T extends z.ZodType>(
   zodType: T,
-  message: { data: unknown },
+  data: unknown,
   type?: 'decode',
 ): z.output<T>;
 export function validateData<T extends z.ZodType>(
   zodType: T,
-  message: { data: z.output<T> },
-  type?: 'encode',
+  data: z.output<T>,
+  type: 'encode',
 ): z.input<T>;
 // oxlint-disable-next-line typescript/consistent-return
 export function validateData<T extends z.ZodType>(
   zodType: T,
-  message: { data: unknown } | { data: z.output<T> },
+  data: unknown,
   type: 'encode' | 'decode' = 'decode',
 ): z.output<T> | z.input<T> {
   try {
     switch (type) {
       case 'encode':
-        return z.encode(zodType, message.data as z.output<T>);
+        return z.encode(zodType, data as z.output<T>);
       case 'decode':
-        return z.parse(zodType, message.data);
+        return z.parse(zodType, data);
     }
   } catch (error) {
     const JSONSchema = z.toJSONSchema(zodType, { unrepresentable: 'any' });
     const validationError = fromError(error);
     if (error instanceof ZodError) {
       throw new ZodValidationError(error, {
-        received: message.data,
+        received: data,
         schema: JSONSchema,
         humanReadString: validationError.toString(),
       });
