@@ -76,6 +76,9 @@ const year = dayjs().year();
 }
 
 .auth-aside {
+  --auth-gradient-start: #eeeeff;
+  --auth-gradient-end: #dff8ef;
+
   display: none;
   flex-direction: column;
   align-items: flex-start;
@@ -83,7 +86,12 @@ const year = dayjs().year();
 
   padding: 64px;
 
-  background: linear-gradient(180deg, #eeeeff 0%, #dff8ef 100%);
+  background: linear-gradient(180deg, var(--auth-gradient-start) 0%, var(--auth-gradient-end) 100%);
+
+  @media (prefers-color-scheme: dark) {
+    --auth-gradient-start: #242641;
+    --auth-gradient-end: #1d3234;
+  }
 
   @include bp.desktop {
     display: flex;
