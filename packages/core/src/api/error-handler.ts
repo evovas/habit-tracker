@@ -8,7 +8,7 @@ import {
   clientErrorMessages,
 } from '../messages/default.errors.ts';
 
-interface ZodValidationMeta<T> {
+export interface ZodValidationMeta<T> {
   received: T;
   schema: ZodStandardJSONSchemaPayload<T>;
   humanReadString: string;
@@ -27,7 +27,10 @@ const zApiError = z.object({
 
 export type ApiErrorDetail = z.infer<typeof zDetail>;
 
-export class AppError extends Error {
+export type AppErrorKind = 'api' | 'network' | 'responseValidation' | 'unexpected';
+
+export abstract class AppError extends Error {
+  public abstract readonly kind: AppErrorKind;
   constructor(
     message: string,
     options?: ErrorOptions,
@@ -38,6 +41,7 @@ export class AppError extends Error {
 }
 
 export class ApiError extends AppError {
+  public readonly kind = 'api';
   public readonly status: number;
   public readonly code: string;
   public readonly serverMessage: string;
@@ -59,10 +63,11 @@ export class ApiError extends AppError {
 }
 
 export class ZodValidationError extends AppError {
-  public readonly meta: ZodValidationMeta<unknown>;
+  public readonly kind = 'responseValidation';
+  public readonly meta: ZodValidationMeta<unknown> | undefined;
   constructor(
-    cause: ZodError,
-    meta: ZodValidationMeta<unknown>,
+    cause?: ZodError,
+    meta?: ZodValidationMeta<unknown>,
   ) {
     super('Response validation failed', { cause });
     this.name = 'ZodValidationError';
@@ -71,18 +76,32 @@ export class ZodValidationError extends AppError {
 }
 
 export class NetworkError extends AppError {
-  constructor(cause: unknown) {
+  public readonly kind = 'network';
+  constructor(cause?: unknown) {
     super('Network request failed', { cause });
     this.name = 'NetworkError';
   }
 }
 
 export class UnexpectedError extends AppError {
-  constructor(cause: unknown) {
+  public readonly kind = 'unexpected';
+  constructor(cause?: unknown) {
     super('Unexpected error occurred', { cause });
     this.name = 'UnexpectedError';
   }
 }
+
+export type KnownAppError =
+  | ApiError
+  | ZodValidationError
+  | NetworkError
+  | UnexpectedError;
+
+const isKnownAppError = (error: unknown): error is KnownAppError =>
+  error instanceof ApiError
+  || error instanceof ZodValidationError
+  || error instanceof NetworkError
+  || error instanceof UnexpectedError;
 
 const apiMessageByCode: Partial<Record<string, string>> = apiErrorMessages;
 
@@ -109,8 +128,8 @@ export type TransportErrorInfo =
   | { kind: 'network' }
   | { kind: 'response'; status: number; data: unknown };
 
-export const ensureAppError = (error: unknown): AppError => {
-  if (error instanceof AppError) {
+export const ensureAppError = (error: unknown): KnownAppError => {
+  if (isKnownAppError(error)) {
     return error;
   }
   return new UnexpectedError(error);
@@ -119,7 +138,7 @@ export const ensureAppError = (error: unknown): AppError => {
 export const toAppError = (
   info: TransportErrorInfo,
   cause: unknown,
-): AppError => {
+): KnownAppError => {
   if (info.kind === 'network') {
     return new NetworkError(cause);
   }
@@ -139,7 +158,7 @@ export const toAppError = (
 export const createErrorParser = <TransportError>(
   isTransportError: (error: unknown) => error is TransportError,
   getErrorInfo: (error: TransportError) => TransportErrorInfo,
-) => (error: unknown): AppError => {
+) => (error: unknown): KnownAppError => {
   if (!isTransportError(error)) {
     return ensureAppError(error);
   }

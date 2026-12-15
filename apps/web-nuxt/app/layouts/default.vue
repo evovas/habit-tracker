@@ -18,17 +18,38 @@
       </div>
     </div>
     <main class="app-main">
-      <slot />
+      <NuxtErrorBoundary ref="errorBoundary" retry-on-client>
+        <template #error="{ error }">
+          <div class="error-boundary">
+            <div role="alert" class="error-wrapper">
+              <p class="error-status">{{ error.status }}</p>
+              <p class="error-message">{{ getUserErrorMessage({}, ensureAppError(getErrorData(error))) }}</p>
+              <UiButton
+                :text="isIndexPage ? 'Try again' : 'Return to Main page'"
+                variant="secondary"
+                class="error-clear-button"
+                @click="clearError"
+              />
+            </div>
+          </div>
+        </template>
+        <slot />
+      </NuxtErrorBoundary>
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Component } from 'vue';
+import { ensureAppError, getUserErrorMessage } from '@habit-tracker/core/api';
+
+import type { NuxtErrorBoundary } from '#components';
+import { getErrorData } from '~/utils/error-data.ts';
 
 defineSlots<{
   default: () => Component;
 }>();
+
+const router = useRouter();
 
 const isMenuOpen = ref(false);
 
@@ -36,10 +57,29 @@ const sidebar = useTemplateRef('sidebar');
 onClickOutside(sidebar, () => {
   isMenuOpen.value = false;
 });
+
+const errorBoundary = useTemplateRef<InstanceType<typeof NuxtErrorBoundary>>('errorBoundary');
+const isIndexPage = computed(() => router.currentRoute.value.fullPath === '/');
+const clearError = () => {
+  if (isIndexPage.value) {
+    errorBoundary.value?.clearBoundaryError();
+  } else {
+    void router.push('/');
+  }
+};
+
+watch(
+  () => router.currentRoute.value.fullPath,
+  () => {
+    errorBoundary.value?.clearBoundaryError();
+  },
+);
 </script>
 
 <style scoped lang="scss">
+@use "sass:math";
 @use "@habit-tracker/styles/breakpoints" as bp;
+@use "@habit-tracker/styles/typography" as typo;
 
 .app {
   display: grid;
@@ -123,5 +163,37 @@ onClickOutside(sidebar, () => {
   @include bp.tablet {
     padding: 18px 32px;
   }
+}
+
+.error-boundary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  height: 100%;
+}
+
+.error-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.error-status {
+  margin: 0;
+  font-size: math.div(96px, 16px) * 1rem;
+  color: var(--warning-color);
+}
+
+.error-message {
+  margin: 0;
+  white-space: pre-wrap;
+
+  @include typo.heading-s-regular;
+}
+
+.error-clear-button {
+  margin-top: 24px;
 }
 </style>

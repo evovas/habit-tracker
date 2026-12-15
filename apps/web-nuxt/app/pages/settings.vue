@@ -5,22 +5,14 @@
       text="Log out"
       :disabled="isPending"
       class="logout-button"
-      @click="handleLogout"
+      @click="execute()"
     />
   </div>
 </template>
 
 <script setup lang="ts">
 const { logout } = useAuth();
-const isPending = ref(false);
-const handleLogout = async () => {
-  try {
-    isPending.value = true;
-    await logout();
-  } catch {
-    isPending.value = false;
-  }
-};
+const { execute, isPending } = useAction(logout);
 </script>
 
 <style scoped lang="scss">

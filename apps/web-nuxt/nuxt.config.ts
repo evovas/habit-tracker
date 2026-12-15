@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     '@nuxt/a11y',
     '@vueuse/nuxt/module',
     '@vee-validate/nuxt',
+    'nuxt-toastflow',
   ],
   devtools: { enabled: true },
   app: {
@@ -57,6 +58,14 @@ export default defineNuxtConfig({
     defaults: {
       weights: [400, 500, 600, 700],
       styles: ['normal'],
+    },
+  },
+  toastflow: {
+    config: {
+      position: 'top-right',
+      duration: 5000,
+      maxVisible: 5,
+      preventDuplicates: true,
     },
   },
   veeValidate: {

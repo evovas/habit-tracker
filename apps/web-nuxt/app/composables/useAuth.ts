@@ -6,6 +6,12 @@ import { authApi } from '~/api/auth.api.ts';
 export const useAuth = () => {
   const user = useState<User | null | undefined>('user');
 
+  const resetSession = async () => {
+    user.value = null;
+    await navigateTo('/login');
+    clearNuxtData();
+    clearNuxtState((key) => key !== 'user');
+  };
   const getProfile = async () => {
     try {
       user.value = await authApi.getProfile();
@@ -27,14 +33,12 @@ export const useAuth = () => {
   };
   const logout = async () => {
     await authApi.logout();
-    user.value = null;
-    await navigateTo('/login');
-    clearNuxtData();
-    clearNuxtState((key) => key !== 'user');
+    await resetSession();
   };
 
   return {
     user: readonly(user),
+    resetSession,
     getProfile,
     login,
     register,

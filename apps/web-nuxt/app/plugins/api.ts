@@ -1,6 +1,8 @@
-import { toAppError } from '@habit-tracker/core/api';
+import { getUserErrorMessage, isUnauthorized, toAppError } from '@habit-tracker/core/api';
 
-export default defineNuxtPlugin(() => {
+export default defineNuxtPlugin((nuxtApp) => {
+  const { user, resetSession } = useAuth();
+  const toast = useToast();
   const api = $fetch.create({
     baseURL: '/api',
     headers: import.meta.server ? useRequestHeaders(['cookie']) : undefined,
@@ -9,11 +11,19 @@ export default defineNuxtPlugin(() => {
       throw toAppError({ kind: 'network' }, error);
     },
     onResponseError: ({ response }) => {
-      throw toAppError(
+      const appError = toAppError(
         // oxlint-disable-next-line no-underscore-dangle
         { kind: 'response', status: response.status, data: response._data },
         response,
       );
+      if (import.meta.client && isUnauthorized(appError) && user.value) {
+        toast.error(getUserErrorMessage(
+          {},
+          appError,
+        ));
+        void nuxtApp.runWithContext(() => resetSession());
+      }
+      throw appError;
     },
   });
 

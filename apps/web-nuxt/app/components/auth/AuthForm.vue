@@ -49,7 +49,7 @@
         type="submit"
         variant="primary"
         :text="formText.submitButton"
-        :disabled="!isMounted || !formMeta.valid || isPending"
+        :disabled="!isMounted || isPending"
         class="submit-button"
       />
     </form>
@@ -63,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { ensureAppError } from '@habit-tracker/core/api';
+import type { AuthFormSchema } from '@habit-tracker/core/user';
 import { parseAuthFormError, zAuthForm } from '@habit-tracker/core/user';
 import { toTypedSchema } from '@vee-validate/zod';
 
@@ -101,17 +101,16 @@ const formText = computed(() => {
 });
 
 const formErrors = ref<string[]>([]);
-const { handleSubmit, meta: formMeta, values } = useForm({
+
+const { handleSubmit, values, setErrors } = useForm({
   validationSchema: toTypedSchema(zAuthForm),
   initialValues: {
     email: '',
     password: '',
   },
 });
-const isPending = ref(false);
-const onSubmit = handleSubmit(async (data, actions) => {
-  try {
-    isPending.value = true;
+const { isPending, execute } = useAction(
+  async (data: AuthFormSchema) => {
     switch (type) {
       case 'login':
         await login(data);
@@ -120,16 +119,26 @@ const onSubmit = handleSubmit(async (data, actions) => {
         await register(data);
         break;
     }
-    await navigateTo('/', { replace: true });
-  } catch (error) {
-    const appError = ensureAppError(error);
-    const { body, ...fieldErrors } = parseAuthFormError(appError);
-    actions.setErrors(fieldErrors);
-    formErrors.value = body ?? [];
-  } finally {
-    isPending.value = false;
-  }
+  },
+  {
+    onSuccess: async () => {
+      await navigateTo('/', { replace: true });
+    },
+    onError: (error) => {
+      if (error.kind === 'api' && error.status < 500) {
+        const { body, ...fieldErrors } = parseAuthFormError(error);
+        setErrors(fieldErrors);
+        formErrors.value = body ?? [];
+        return true;
+      }
+      return false;
+    },
+  },
+);
+const onSubmit = handleSubmit(async (data) => {
+  await execute(data);
 });
+
 watch(values, () => {
   formErrors.value = [];
 });
