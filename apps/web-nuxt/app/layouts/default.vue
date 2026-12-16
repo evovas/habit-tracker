@@ -46,7 +46,7 @@ import type { NuxtErrorBoundary } from '#components';
 import { getErrorData } from '~/utils/error-data.ts';
 
 defineSlots<{
-  default: () => Component;
+  default: () => unknown;
 }>();
 
 const router = useRouter();

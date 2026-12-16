@@ -1,5 +1,6 @@
 <template>
   <div
+    role="alert"
     class="error-wrapper"
     :class="variant"
   >
@@ -13,7 +14,7 @@
       @click="$emit('retry')"
     >
       <UiHugeIcon
-        v-if="actionRetryButton === 'Retry'"
+        v-if="!withoutRetryIcon"
         :icon="appIcons.retry"
         :size="12"
       />
@@ -29,11 +30,13 @@ import { getUserErrorMessage } from '@habit-tracker/core/api';
 const {
   variant = 'row',
   actionRetryButton = 'Retry',
+  vocabulary = {},
 } = defineProps<{
   error: KnownAppError;
   variant?: 'row' | 'column';
-  vocabulary: Partial<Record<string, string>>;
+  vocabulary?: Partial<Record<string, string>>;
   actionRetryButton?: string;
+  withoutRetryIcon?: boolean;
 }>();
 
 defineEmits<{

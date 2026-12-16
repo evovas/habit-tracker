@@ -10,4 +10,8 @@
 #__nuxt {
   height: 100%;
 }
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
 </style>

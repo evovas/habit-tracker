@@ -30,10 +30,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Component } from 'vue';
-
 defineSlots<{
-  default: () => Component;
+  default: () => unknown;
 }>();
 
 const year = dayjs().year();

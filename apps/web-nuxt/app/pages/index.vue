@@ -17,7 +17,6 @@ const getGreeting = (): string => {
   }
   return 'Good night';
 };
-// const a = await useApiData('test', () => useNuxtApp().$api('/habits/несуществующий-id'));
 
 definePageMeta({
   heading: () => getGreeting(),

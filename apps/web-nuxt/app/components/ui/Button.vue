@@ -1,7 +1,7 @@
 <template>
   <component
     :is="component"
-    v-bind="{ ...asAttrs, ...filteredAttrs }"
+    v-bind="asAttrs"
     class="button"
     :class="classes"
     :aria-label="ariaLabel"
@@ -44,10 +44,6 @@ type UIButtonProps
   = UIButtonButtonProps
     | UIButtonNuxtLinkProps;
 
-defineOptions({
-  inheritAttrs: false,
-});
-
 // oxlint-disable-next-line vue/define-props-destructuring
 const props = withDefaults(defineProps<UIButtonProps>(), {
   variant: 'primary',
@@ -59,11 +55,6 @@ const classes = computed(() => [
 ]);
 const ariaLabel = computed(() => props.iconOnly ? props.text : undefined);
 
-const attrs = useAttrs();
-const filteredAttrs = Object.fromEntries(
-  Object.entries(attrs)
-    .filter(([key]) => key !== 'disabled'),
-);
 const asAttrs = computed(() => {
   switch (props.renderAs) {
     case 'nuxt-link':
@@ -82,7 +73,7 @@ const component = computed(() => {
     case 'nuxt-link':
       return NuxtLink;
     default:
-      return 'BUTTON';
+      return 'button';
   }
 });
 </script>
